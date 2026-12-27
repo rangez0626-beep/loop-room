@@ -6,8 +6,9 @@ from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
 source = (root/'index.html').read_text().replace(
-    'return {get active(){return active},frame,drop}',
+    'return {get active(){return active},frame,drop,scheduleDrop,pollDrop}',
     '''window.roomTest={
+        get cast(){return [castGroup.visible,actors.length,audience.visible]},
         get playing(){return T.playing},
         get sound(){return A.master&&A.fft.getValue().some(Number.isFinite)},
         get mode(){return VJ.mode},
@@ -25,7 +26,7 @@ source = (root/'index.html').read_text().replace(
         get bank(){return orbital.quaternion.z},
         get center(){return coreU.planet.value},
         get ready(){return orbitReady}
-    };return {get active(){return active},frame,drop}''')
+    };return {get active(){return active},frame,drop,scheduleDrop,pollDrop}''')
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'))
     page = browser.new_page(viewport={'width':1000,'height':650})
@@ -40,6 +41,13 @@ with sync_playwright() as pw:
     page.click('#startRoom')
     page.wait_for_function('roomTest.signal && roomTest.playing')
     assert page.evaluate('roomTest.scopes')==9
+    assert page.is_hidden('#motionKeys')
+    page.click('#toolToggle')
+    assert page.locator('#motionKeys button:visible').count()==4
+    page.click('#roomPeople')
+    assert page.evaluate('roomTest.cast')==[False,4,True]
+    page.click('#roomPeople')
+    assert page.evaluate('roomTest.cast')==[True,4,True]
     assert page.get_attribute('#roomSway','aria-pressed')=='false'
     page.click('#roomSway')
     assert page.get_attribute('#roomSway','aria-pressed')=='true'
@@ -75,11 +83,22 @@ with sync_playwright() as pw:
     page.click('#exitRoom')
     page.wait_for_function('roomTest.mode==="orbit" && roomTest.ready && roomTest.sound')
     assert page.evaluate('roomTest.scopes')==0
+    # The root element also has data-view and contains all embedded scripts.
+    page.click('#foldViews')
+    assert page.inner_text('#foldViews')=='星系'
+    assert page.locator('#views button[data-view]:visible').count()==0
+    assert page.is_visible('#focus')
     page.evaluate('roomTest.startFlight()')
     page.wait_for_function('Math.abs(roomTest.bank)>.02')
     page.wait_for_function('roomTest.bank===0')
     assert page.evaluate('roomTest.center')==0
     page.click('#simple')
+    for selector in ['#mix','#library','#more']:
+        assert page.is_visible(selector)
+        box=page.locator(selector).bounding_box()
+        assert 0 <= box['x'] <= 1000-box['width']+.5
+    page.click('#foldViews')
+    assert page.locator('#views button[data-view]:visible').count()==7
     page.click('#enterRoom')
     page.wait_for_function('roomTest.signal')
     page.click('#exitRoom')

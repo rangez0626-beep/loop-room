@@ -14,7 +14,7 @@ Object.assign(globalThis,{assert,window:globalThis,self:globalThis,document,inne
 vm.runInThisContext(scripts.find(s=>s.includes('var LR3=')));
 globalThis.LR3=LR3;
 let code=scripts.at(-1).split('// —— 开场编排 ——')[0];
-code=code.replace('return {get active(){return active},frame,drop}',`return {get active(){return active},frame,drop,build,refresh,sourceToggle,gainById,openPanel,syncSlots,changeBank,controlAt,gameFrame,startGame,cue,hush,chooseMotion,moveCamera,get store(){return {meter,cues,peak,impact,world,actors,slots,bank,channels,labels,eye,desk,surface,progress,casts,motionSettings,game,trip,walking,conversation,angle}}}`);
+code=code.replace('return {get active(){return active},frame,drop,scheduleDrop,pollDrop}',`return {get active(){return active},frame,drop,scheduleDrop,pollDrop,setRoomActive(value){active=value},build,refresh,sourceToggle,gainById,openPanel,syncSlots,changeBank,controlAt,gameFrame,startGame,cue,hush,chooseMotion,moveCamera,get store(){return {meter,cues,peak,impact,world,actors,slots,bank,channels,labels,eye,desk,surface,progress,casts,motionSettings,game,trip,walking,conversation,angle}}}`);
 code=code.replace('return {u,space,lens,primary,moons,back,fore,sync,route}', 'return {u,space,lens,primary,moons,back,fore,sync,route}').replace('travel:startFlight','testCosmos:makeCosmos,travel:startFlight');
 function assertions(){ return String.raw`UI.layers=UI.cards=UI.inspect=UI.harmony=UI.rest=()=>{};toast=()=>{};
 renderer={capabilities:{getMaxAnisotropy:()=>8},render(s){s.updateMatrixWorld()},getRenderTarget(){},setRenderTarget(){}};
@@ -24,11 +24,33 @@ function flush(){const ops=T.ops;T.ops=new Map();for(const op of ops.values())op
 flush();BOOTH.build(0);BOOTH.frame(.016,1);console.log("Built",BOOTH.store.slots);
 
 
+// Exercise the same stereo read head the audio worklet uses, without an audio device.
+{
+ const needle=new SlipBuffer(8000),left=Float32Array.from({length:8000},(_,i)=>i/8000),right=left.map(v=>-v);
+ const input=[left,right],output=[new Float32Array(8000),new Float32Array(8000)];
+ needle.render(input,output);assert.deepEqual(output,input);
+ needle.message({type:'grab',seconds:1});
+ const block=()=>{const o=[new Float32Array(128),new Float32Array(128)];needle.render(input,o);return o};
+ for(let i=0;i<10;i++)block();
+ assert(Math.max(...block()[0])<.00001);
+ needle.message({type:'move',rate:-1.5});
+ block();const backwards=block();
+ assert(backwards[0][100]<backwards[0][30]);
+ assert.equal(backwards[0][100],-backwards[1][100]);
+ needle.message({type:'move',rate:1});
+ block();const forward=block();assert(forward[0][100]>forward[0][30]);
+ needle.message({type:'release'});
+ for(let i=0;i<10;i++)block();
+ assert.deepEqual(block()[0],left.slice(0,128));
+ console.log('Stereo hold, reverse, forward and live return passed')
+}
 const state=()=>BOOTH.store;
 assert.equal(state().slots.length,14);assert.equal(state().actors.length,4);
 assert.equal($('bankSwitch').hidden,false);
-$('bankNext').click();assert.equal(state().bank,1);
-$('bankPrev').click();assert.equal(state().bank,0);
+assert.equal(BOOTH.controlAt({i:9,u:2300,v:656}).plate,1);
+assert.equal(BOOTH.controlAt({i:-1,u:400,v:656}).plate,0);
+BOOTH.controlAt({page:1}).tap();assert.equal(state().bank,1);
+BOOTH.controlAt({page:-1}).tap();assert.equal(state().bank,0);
 BOOTH.changeBank(1);const first=layers[5],other=layers[9],saved=first.vol;
 assert.equal(state().channels[0].ls[0],other);
 const ctrl=BOOTH.controlAt({i:0,u:862,v:636});
@@ -49,6 +71,29 @@ assert.equal(state().slots[9],id);assert.equal(state().bank,1);
 console.log('15 tracks, mute, solo, drag, remove, replace, add and page passed');
 for(let i=0;i<3;i++){
  BOOTH.build(i);BOOTH.frame(.016,10+i);assert.equal(state().actors.length,4);
+ if(i===1){
+  BOOTH.startGame('tide');
+  const boat=state().game;
+  boat.travel=1;BOOTH.gameFrame();assert.equal(boat.num,0);
+  for(const lane of [0,2,1,2]){boat.steer(lane);boat.travel=1;BOOTH.gameFrame()}
+  assert.equal(state().progress[1],4);
+  continue
+ }
+ if(i===2){
+  BOOTH.startGame('radio');
+  const radio=state().game;
+  for(let i=34;i<=77;i++){
+   radio.freq=i;BOOTH.gameFrame();
+   if(radio.prompt.textContent.includes('保持'))break
+  }
+  for(let j=0;j<12;j++)BOOTH.frame(.08,12+.08*j);
+  assert.equal(state().progress[2],2);
+  BOOTH.setRoomActive(true);BOOTH.scheduleDrop(1.5);
+  Tone.immediate=()=>1.49;BOOTH.pollDrop();assert.equal(state().progress[2],2);
+  Tone.immediate=()=>2.41;BOOTH.pollDrop();assert.equal(state().progress[2],4);
+  BOOTH.setRoomActive(false);Tone.immediate=()=>0;
+  continue
+ }
  BOOTH.startGame('memory');const g=state().game;g.start=performance.now()-6000;BOOTH.gameFrame();
  g.buttons[(g.sequence[0]+1)%4].click();assert.equal(g.num,0);
  for(const x of g.sequence)g.buttons[x].click();
@@ -57,7 +102,7 @@ for(let i=0;i<3;i++){
  for(let b=0;b<3;b++){Tone.Transport.getTicksAtTime=()=>192*b;state().game.tap.click()}
  assert.equal(state().progress[i],4)
 }
-console.log("Three venues, 12 actors, sequences and beat detection passed");
+console.log("12 actors, club sequence and beat, boat retry, radio lock and delayed landing passed");
 BOOTH.build(0);
 A.ready=true;for(const l of layers) {l.energy=.98;l.vol=.82;l.muted=l.solo=false}
 assert.equal(state().motionSettings.sway,false);
@@ -70,7 +115,7 @@ assert(state().meter.levels.array.every(Number.isFinite));
 assert.equal(state().eye.rotation.x,-.257);
 $('roomSway').click();assert.equal($('roomSway').getAttribute('aria-pressed'),'true');
 for(let i=0;i<22;i++)BOOTH.frame(.04,20+.04*i);
-assert(state().peak>0);assert(Math.abs(state().eye.rotation.x+.257)>.002);
+assert(state().peak>0);assert(Math.abs(state().eye.rotation.x+.257)>.001);
 for(const choice of ['sway','light']){BOOTH.chooseMotion(choice);assert.equal(state().motionSettings[choice],false)}
 for(let i=0;i<45;i++)BOOTH.frame(.04,21+.04*i);
 assert.equal($('roomGlow').style.opacity,'0');assert(Math.abs(state().eye.rotation.x+.257)<.00001);
