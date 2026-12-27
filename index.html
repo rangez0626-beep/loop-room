@@ -882,39 +882,111 @@ body.minimal #rail:has(#views.folded) #tools{min-width:0;flex-shrink:0}
 <p><b>快捷键</b>　空格播放或暂停，F 进入纯画面，Esc 返回，B 推进，K 抽离，R 灵感骰子，1–4 切换场景。</p></dialog>
 
 <style>
-#voiceDialog{width:min(440px,94vw);box-sizing:border-box;max-height:92dvh;overflow:auto;padding:22px;color:#eff8ff;border:1px solid #c1d7ff32;border-radius:22px;background:linear-gradient(153deg,#162335,#090f1b 55%);box-shadow:0 25px 90px #000b;color-scheme:dark;font-size:13px}
-#voiceDialog::backdrop{background:#030710bf;backdrop-filter:blur(9px)}
-#voiceDialog :is(button,select),#voiceDialog .import{display:inline-flex;align-items:center;justify-content:center;min-height:34px;background:#a6cbff0b;border:1px solid #bddaff24;border-radius:10px;padding:0 11px;color:#e2ecfa;cursor:pointer;font:inherit}
-#voiceDialog [hidden]{display:none!important}
-#voiceDialog button:disabled{opacity:.38;cursor:default}
-#voiceDialog button:hover:enabled,#voiceDialog .import:hover{border-color:#83ece0}
-#voiceDialog .vr{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
-#voiceDialog .vr>*{flex:auto}
-#voiceDialog strong{font-size:19px;letter-spacing:1px}
-#voiceDialog small,#voiceDialog p{color:#9daec6;font-size:12px;line-height:1.65}
-#voiceDialog p{min-height:20px;margin:9px 0}
-#voiceDialog #voiceRecord{color:#ffb4bf;background:#ff748414;border-color:#ff95a53a}
-#voiceDialog #voiceApply{color:#051a21;background:#90f5df;font-weight:650}
-#voiceChart{display:block;width:100%;height:95px;margin-top:16px;background:#030b16a8;border:1px solid #bddaff17;border-radius:12px}
-#voiceDialog input[type=range]{accent-color:#90f5df;width:40%;cursor:pointer}
-#voiceDialog .vr>output{font-variant-numeric:tabular-nums;text-align:right;flex:none;min-width:40px}
-#voiceDialog #voiceClose{flex:none;font-size:18px}
 #openVoice{white-space:nowrap}
+#voiceDialog{--v:#9aebd6;--dim:#a0adbc;--linev:#ffffff16;--pink:#ff8790;box-sizing:border-box;width:min(548px,95vw);padding:23px;max-height:94dvh;overflow:auto;color:#ecf4f7;background:radial-gradient(120% 76% at 14% -40%,#214246,#111920 88%,#10171e);border:1px solid #c4e2ed29;border-radius:25px;box-shadow:0 24px 115px #000b;font:13px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color-scheme:dark;letter-spacing:.01em}
+#voiceDialog::backdrop{background:#01050abf;backdrop-filter:blur(9px)}
+#voiceDialog [hidden],#voiceDialog:not(.pro) .advanced,#voiceDialog.busy .vEdit{display:none!important}
+#voiceDialog :is(button,select,.file){border:1px solid var(--linev);box-shadow:none;color:#eaf4ff;border-radius:11px;background:#ffffff06;font:inherit;cursor:pointer;min-height:36px;padding:0 11px;max-width:100%;margin:0;white-space:nowrap;transition:background .2s,border-color .2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#voiceDialog :is(button,.file,select):hover:enabled,#voiceDialog .file:hover{border-color:#99ebd75c;background:#8bd9cf13}
+#voiceDialog select{min-width:0;background-color:#19232c}
+#voiceDialog button:disabled{opacity:.45;cursor:default}
+#voiceDialog .vRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#voiceDialog .vSpread{justify-content:space-between}
+#voiceDialog .vSpace{margin-top:14px}
+#voiceDialog .vGrow{flex:1;min-width:0}
+#voiceDialog h2{font-weight:600;line-height:1.3;margin:0;font-size:18px;display:flex;align-items:center;gap:9px;letter-spacing:.02em}
+#voiceDialog svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#voiceDialog h2 svg{color:var(--v);width:23px;height:23px}
+#voiceDialog .seg{display:flex;background:#02080c5c;border:1px solid var(--linev);padding:3px;border-radius:12px;gap:2px}
+#voiceDialog .seg button{min-height:28px;flex:1;border:none;border-radius:8px;color:var(--dim);font-size:12px;background:transparent;padding:0 13px}
+#voiceDialog .seg [aria-pressed=true]{background:#ffffff18;color:#fff;box-shadow:0 1px 3px #0004}
+#voiceDialog #voiceClose{font-size:22px;line-height:1;border:none;color:#adbaca;min-width:30px;padding:0;background:none}
+#voiceDialog #voiceBacking{border:0;background:transparent;padding:0 3px;color:var(--dim);font-size:13px}
+#voiceBacking:after{content:"";display:block;width:32px;height:19px;border-radius:20px;background:radial-gradient(circle at 9px 50%,#d3dbdf 6px,transparent 7px),#39434c}
+#voiceDialog #voiceBacking[aria-pressed=true]{color:var(--v)}
+#voiceBacking[aria-pressed=true]:after{background:radial-gradient(circle at 23px 50%,#112927 6px,transparent 7px),var(--v)}
+#voiceDialog .monitor{border:1px solid #8ce5dd21;background:radial-gradient(70% 100% at 50% 100%,#1333347a,transparent),#080f15;border-radius:17px;padding:13px 14px 10px;margin-top:19px;position:relative}
+#voiceDialog .readout{color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+#voiceChart{width:100%;height:138px;display:block;touch-action:pan-y}
+#voiceDialog.pro #voiceChart{cursor:crosshair}
+#voiceDialog #voiceClock{color:#eefaf9;font-size:14px;font-weight:500;letter-spacing:.04em}
+#voiceDialog #voiceStatus{color:var(--v);font-size:12px;max-width:100%;overflow-wrap:anywhere}
+#voiceDialog.busy #voiceStatus{color:var(--pink)}
+#voiceDialog #voiceRecord,#voiceDialog #voiceApply{min-height:44px;font-weight:600;font-size:14px;border-radius:13px}
+#voiceDialog #voiceRecord{color:#231216;background:linear-gradient(116deg,#ffabb0,#ff8792);border:0}
+#voiceDialog #voiceRecord:before{content:"";width:10px;height:10px;border-radius:50%;background:#48121e}
+#voiceDialog.busy #voiceRecord:before{border-radius:2px}
+#voiceDialog.review:not(.busy) #voiceRecord{border:1px solid var(--linev);background:none;color:var(--pink);min-height:36px;font-size:13px;font-weight:500}
+#voiceDialog.review #voiceRecord:before{background:var(--pink);width:8px;height:8px}
+#voiceDialog #voiceApply{background:var(--v);color:#0b2823;border:0}
+#voiceDialog .file{min-height:42px;padding:0 15px;color:#d3dee4}
+#voiceDialog.review .file{min-height:36px}
+#voiceDialog input[type=range]{flex:1;min-width:76px;width:90px;accent-color:var(--v);cursor:pointer}
+#voiceDialog input[type=checkbox]{accent-color:var(--v)}
+#voiceDialog .advanced{margin:14px 0;padding:13px 0;border-block:1px solid var(--linev);display:grid;gap:10px;font-size:12px;color:#c3d0da}
+#voiceDialog .advanced button,#voiceDialog .advanced select{min-height:32px;font-size:12px;padding:0 8px}
+#voiceDialog #vTakes{display:flex;align-items:center;gap:5px;overflow:auto;scrollbar-width:thin;margin-top:12px}
+#voiceDialog #vTakes button{min-height:28px;font-size:12px;flex-shrink:0}
+#voiceDialog #vTakes [aria-pressed=true]{color:var(--v);background:#9aebd60c;border-color:#9aebd64a}
+#voiceDialog #voiceSummary{display:flex;gap:5px;overflow:auto;scrollbar-width:thin;margin-top:8px}
+#voiceDialog #voiceSummary span{min-width:52px;flex:1;text-align:center;border-radius:7px;padding:5px 8px;color:#c6e7e4;background:#9aebd60d;font:12px/1.35 ui-monospace,monospace;white-space:nowrap}
+#voiceDialog #voiceListen{min-height:44px}
+#voiceDialog #vTrash{border:0;color:var(--dim);padding-inline:6px}
+#voiceDialog #vBars{max-width:76px}
+#voiceDialog output{font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+ #voiceDialog{padding:16px;border-radius:20px;font-size:12px}
+ #voiceDialog .seg button{padding:0 9px}#voiceDialog h2{font-size:16px}
+ #voiceDialog .vRow{gap:6px}#voiceDialog select{padding-inline:6px}
+ #voiceDialog .monitor{padding:11px 10px 9px;margin-top:14px}
+ #voiceChart{height:125px}#voiceDialog .file{padding-inline:10px}
+}
+#voiceDialog .vEdit select[hidden]+select[hidden]{display:none!important}
+#voiceDialog #vPhrase{max-width:106px}
+@media(max-height:860px){
+ #voiceDialog.pro{padding:15px 19px}
+ #voiceDialog.pro .monitor{margin-top:10px;padding-block:9px}
+ #voiceDialog.pro #voiceChart{height:104px}
+ #voiceDialog.pro .vSpace,#voiceDialog.pro #vTakes{margin-top:9px}
+ #voiceDialog.pro .advanced{margin:9px 0;padding-block:9px;gap:7px}
+}
+@media(max-width:360px){#voiceDialog #voiceRole{max-width:135px}#voiceDialog.pro{padding:12px}#voiceDialog #vSelected{flex-basis:100%}}
+#voiceDialog #voiceDuration{min-height:42px}
+#voiceDialog.review #voiceDuration{min-height:36px}
+#voiceDialog:not(.pro) #voiceRole{background:transparent}
+@media(max-width:380px){#voiceDialog #voiceDuration{max-width:74px}#voiceDialog .file{padding-inline:7px}}
 </style>
-<dialog id="voiceDialog" aria-label="录制人声">
-<div class="vr" style="margin:0"><strong>人声采样</strong><button id="voiceClose" aria-label="关闭">×</button></div>
-<small>跟着节拍哼一段单声旋律 · 仅在本机处理，刷新后清除</small>
-<div class="vr"><select id="voiceRole" aria-label="音轨角色"><option value="main">主旋律</option><option value="7">配器 · 旋律</option><option value="5">配器 · 和声</option><option value="4">配器 · 贝斯</option><option value="6">配器 · 琶音</option><option value="8">配器 · 氛围</option><option value="3">配器 · 打击</option></select><select id="voiceDuration" aria-label="时长"><option>5 秒</option><option selected>10 秒</option><option>20 秒</option><option>30 秒</option></select><output id="voiceClock"></output></div>
-<canvas width="800" height="190" id="voiceChart"></canvas>
-<p role="status" id="voiceStatus"></p>
-<div class="vr"><button id="voiceRecord">● 开始录制</button><label class="import" id="voiceImport">导入音频<input type="file" hidden accept="audio/*" id="voiceFile"></label></div>
-<div id="voiceResult" hidden>
-<div class="vr"><select id="voiceFormat" aria-label="播放方式"><option value="pcm">人声原音</option><option value="midi">MIDI 乐器</option></select><select id="voiceScale" aria-label="调性"></select><select id="voiceInstrument" aria-label="乐器" hidden></select></div>
-<div class="vr" id="voicePitch"><label for="voiceTune">自动修音</label><input id="voiceTune" type="range" min="0" max="100" value="0"><output id="voiceAmount">0%</output></div>
-<p id="voiceSummary"></p>
-<div class="vr"><button id="voiceListen">试听</button><button id="voiceExport">导出 MIDI</button><button id="voiceApply">加入混音</button></div>
-</div></dialog>
+<dialog id="voiceDialog" aria-labelledby="vHeading">
+<div class="vRow"><h2 id="vHeading" class="vGrow"><svg viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg>人声</h2>
+<div class="seg"><button id="vBasic" aria-pressed="true">简易</button><button id="vPro" aria-pressed="false">专业</button></div>
+<button id="voiceClose" aria-label="关闭">×</button></div>
+<div class="monitor">
+<div class="vRow readout vSpread"><span id="vMeter"></span><output id="voiceClock"></output></div>
+<canvas id="voiceChart" aria-label="小节、波形与旋律音符"></canvas>
+<div class="vRow vSpread"><span id="voiceStatus" role="status"></span><span id="vInfo" class="readout"></span></div>
+<div id="voiceSummary" hidden></div></div>
+<div id="vTakes" hidden></div>
+<div class="vRow vSpace vEdit vSpread">
 
+<select id="voiceRole" aria-label="音轨角色"><option value="main">主旋律</option><option value="7">配器 · 旋律</option><option value="5">配器 · 和声</option><option value="4">配器 · 贝斯</option><option value="6">配器 · 琶音</option><option value="8">配器 · 氛围</option><option value="3">配器 · 打击</option></select>
+<button id="voiceBacking" role="switch" aria-checked="true" aria-pressed="true" title="外放时建议关闭伴奏，避免串音">伴奏</button></div>
+<div id="voiceResult" class="vEdit" hidden>
+<div class="vRow vSpace">
+<select class="vGrow" id="voiceFormat" aria-label="播放方式"><option value="pcm">人声</option><option value="midi">MIDI 乐器</option></select>
+<select class="vGrow" id="voiceInstrument" aria-label="乐器" hidden></select>
+<button id="voiceExport" title="保存 MIDI 文件">导出 MIDI</button></div>
+<div class="advanced">
+<div class="vRow"><select class="vGrow" id="voiceScale" aria-label="调性"></select><select class="vGrow" id="vDensity" aria-label="和弦变化"><option value="auto">智能换和弦</option><option value="bar">每小节一次</option><option value="half">更密集</option></select></div>
+<div class="vRow" id="voicePitch"><label for="voiceTune">自动修音</label><input id="voiceTune" type="range" min="0" max="100" value="35"><output id="voiceAmount">35%</output></div>
+<div class="vRow"><label><input id="vTrim" type="checkbox" checked>去掉留白</label><span class="vGrow"></span><label for="vBars">循环</label><select id="vBars" aria-label="循环小节数"></select><label><input id="vFit" type="checkbox">拉伸对齐</label></div>
+<div class="vRow"><select id="vPhrase" aria-label="选择要对齐的乐句"></select><input id="vOffset" type="range" aria-label="对齐偏移" min="-1500" max="1500" step="5" value="0"><output id="vMs">0 ms</output><button id="vReset" title="清除偏移">归零</button></div>
+<div class="vRow" id="vNoteRow"><span class="vGrow" id="vSelected">点音符校音</span><button id="vSplit" hidden>从此分句</button><button id="vDown" aria-label="降低半音">−</button><button id="vUp" aria-label="升高半音">＋</button><button id="vRestore">还原音高</button></div>
+<div class="vRow"><label><input id="vGuide" type="checkbox" checked>试听和弦</label><span class="vGrow"></span><button id="vTrash">删除本条</button></div>
+</div>
+<div class="vRow vSpace"><button id="voiceListen" class="vGrow">循环试听</button><button id="voiceApply" class="vGrow">加入混音</button></div>
+</div>
+<div class="vRow vSpace"><select id="voiceDuration" class="vEdit" title="下一次录音长度" aria-label="录制长度"><optgroup label="按小节"><option value="b2">2 小节</option><option value="b4" selected>4 小节</option><option value="b8">8 小节</option></optgroup><optgroup label="按时间"><option value="5">5 秒</option><option value="10">10 秒</option><option value="20">20 秒</option><option value="30">30 秒</option></optgroup></select><button id="voiceRecord" class="vGrow">开始录制</button><label id="voiceImport" class="file" tabindex="0" role="button"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>导入</label><input id="voiceFile" type="file" hidden accept="audio/*"></div>
+</dialog>
 <dialog id="scoreDialog" aria-labelledby="scoreHeading"><header><h2 id="scoreHeading">旋律谱库</h2><button id="scoreClose" aria-label="关闭">×</button></header>
 <p id="songStatus">自由演奏</p><p>整曲在乐句结束时切换。叠加的旋律跟随当前调式和拍号。在左侧音轨栏的主奏菜单选择曲谱主题，可让整首曲子跟随它。</p><section class="repertoireTools"><select id="shelfAction" aria-label="曲谱用途"><option value="song">切换整曲</option><option value="motif">叠加两小节旋律</option></select><input type="search" id="findTune" placeholder="搜索曲名或拍号" aria-label="搜索曲名或拍号"></section><section id="songShelf"></section><button hidden id="recallScore">载入上次导入的曲谱</button>
 <label>导入 MusicXML 或 MIDI<input id="scoreFile" type="file" accept=".musicxml,.xml,.mid,.midi"></label><small>单旋律声部，支持 2/4、3/4、4/4、6/8，每小节一个和弦。省略和弦标记时会生成建议和弦。</small>
@@ -5054,7 +5126,7 @@ const H={mood:0,prog:[...MOODS[0].prog],queued:null,startBar:0};
 const md=()=>song.score?{...MOODS[H.mood],key:mod12(scoreTonic()),mode:song.score.minor?'aeo':'ion'}:MOODS[H.mood],mode=()=>MODES[md().mode];
 // 度数 → MIDI（oct: 以 C(oct) 为基准）
 const sn=(deg,oct)=>{const m=mode();return 12*(oct+1)+md().key+m[((deg%7)+7)%7]+12*Math.floor(deg/7)};
-function chordAt(bar){if(song.score)return scoreChord(bar);const p=H.prog,d=p[((bar-H.startBar)%p.length+p.length)%p.length];return makeChord(d)}
+function chordAt(bar,step=0){if(song.score)return scoreChord(bar,step);const p=H.prog,d=p[((bar-H.startBar)%p.length+p.length)%p.length];return makeChord(d)}
 function makeChord(d){
  const tones=[0,2,4,6,8].map(k=>d+k);
  const root=sn(d,3),ints=tones.slice(1,4).map(t=>(sn(t,3)-root+120)%12);
@@ -5182,6 +5254,18 @@ function meterPosition(tick,meter){
  return bar*meter.steps+anchors[beat]+Math.floor((anchors[beat+1]-anchors[beat])*(local%4)/4);
 }
 function adaptLoop(loop){
+ if(loop.vocal){
+  const v=loop.vocal,size=roomMeter().steps,ratio=size/METERS[v.meter||'4/4'].steps;
+  const seq=Array(v.bars*size).fill(null);
+  for(const n of v.grid){
+   const at=Math.min(seq.length-1,Math.round(n.at*ratio));
+   seq[at]={v:.8,len:Math.max(1,Math.round(n.len*ratio)),pitch:n.pitch,rel:0,d:0,r:1}
+  }
+  if(!v.grid.length)seq[0]={v:.8,len:1,rel:0};
+  let count=0;loop.order=seq.map(e=>e?count++:0);loop.steps=seq;loop.L=seq.length;loop.flash.fill(0);
+  Object.assign(loop.tags,{bars:v.bars,hitsPerBar:count/v.bars,strikesPerBar:count/v.bars,onDownbeat:!!seq[0]});
+  return
+ }
  const meter=roomMeter(),size=meter.steps,src=loop.baseSteps,bars=src.length/16;
  const out=Array(bars*size).fill(null),priority=Array(out.length).fill(-Infinity);
  const position=tick=>meterPosition(tick,meter);
@@ -5238,7 +5322,8 @@ function initAudio(){
  A.comp=new Tone.Compressor(-18,3);A.master=new Tone.Gain(.85);A.lim=new Tone.Limiter(-1);
  // Keep the dry percussion bus independent of the left platter, but
  // downstream of both platters retain the same master limiter and volume.
- A.bus.chain(A.lp,A.hp,A.comp,A.master,A.lim,Tone.Destination);
+ A.vocalMonitor=new Tone.Gain(1);
+ A.bus.chain(A.lp,A.hp,A.comp,A.master,A.lim,A.vocalMonitor,Tone.Destination);
  A.drums.connect(A.lp);
  A.rev=new Tone.Reverb({decay:4.8,preDelay:.03,wet:1});A.revSend=new Tone.Gain(1);A.revSend.chain(A.rev,A.bus);
  A.dly=new Tone.PingPongDelay({delayTime:'8n.',feedback:.36,wet:1});A.dlySend=new Tone.Gain(1);A.dlySend.chain(A.dly,A.bus);
@@ -5643,7 +5728,7 @@ function voiceLead(l,e,c,local){
   rel+= [0,2,4,7].reduce((a,b)=>Math.abs(b-degree)<Math.abs(a-degree)?b:a)-degree;
  }
  const other=main?.live&&audible(main)?main.steps[((T.step-main.start)%main.L+main.L)%main.L]:null;
- const held=scoreOn()&&song.releaseStep>T.step?song.heldPitch+scoreTonic():null;
+ const held=scoreOn()&&(song.releaseStep>T.step||song.vocalHeldUntil>T.step)?song.heldPitch+scoreTonic():null;
  const front=other?leadPitch(c,other.rel):held;
  const clash=front!=null&&[0,1,11].includes(mod12(leadPitch(c,rel)-front));
  if(clash){
@@ -5665,11 +5750,28 @@ function tick(time){
  }
  const bar=T.bar,s16=step-T.barStart;
  ARR.advance(time,s16,sx);
- const c=chordAt(bar);
+ const c=chordAt(bar,s16),turn=song.score?.turns?.[scoreBar(bar)];
  soundSong(step,time);
  playLanding(step,time,c,sx);
- for(const l of layers){if(!l.live||!l.voice)continue;const i=((step-l.start)%l.L+l.L)%l.L,e=ARR.event(l,l.steps[i],s16);
-  if(!i&&l.vocal?.buffer)playVocal(l,l.vocal,l.voice.out,time);
+ for(const l of layers){if(!l.live||!l.voice)continue;const i=((step-l.start)%l.L+l.L)%l.L;
+  let event=l.steps[i];
+  if(i&&l.joinedAt===step&&l.vocal&&!l.vocal.buffer&&!event){
+   for(let j=i-1;j>=0;j--)if(l.steps[j]){
+    const prev=l.steps[j],len=prev.len-(i-j);
+    if(len>0)event={...prev,len};
+    break
+   }
+  }
+  if(turn&&!l.vocal&&l.fi>=4&&l.fi!==7){
+   if(s16===turn.at&&!event){
+    for(let k=1;k<=s16;k++){
+     const prev=l.steps[(i-k+l.L)%l.L];if(!prev)continue;
+     if(prev.len>k)event={...prev,len:prev.len-k};break
+    }
+   }else if(s16<turn.at&&event?.len>turn.at-s16)event={...event,len:turn.at-s16}
+  }
+  const e=ARR.event(l,event,s16);
+  if((!i||l.joinedAt===step)&&l.vocal?.buffer)playVocal(l,l.vocal,l.voice.out,time,i/l.L);
   if(e&&l.vol>0&&audible(l)){l.voice.play(l.fi===7&&!l.vocal?voiceLead(l,e,c,s16):e,time,c,i,sx);Tone.Draw.schedule(()=>VIS.hit(l,i,e),time)}}
  if(T.build&&bar>=T.build.bar&&bar<T.build.bar+2){const n=roomMeter().steps;
   const k=(bar-T.build.bar)*n+s16,every=k<n?4:k<1.5*n?2:1;
@@ -5694,7 +5796,8 @@ function barStart(time,bar){
  ARR.bar(time,bar);
  applyGains(landing?.008:.018,time);
  if(landing)dropAt(time);
- if(T.auto&&bar>0&&bar%8===0&&bar!==T.lastAutoBar){T.lastAutoBar=bar;Tone.Draw.schedule(autopilot,time)}
+ if(vocalDownbeat)vocalDownbeat(time,bar);
+ if(!$('voiceDialog').open&&T.auto&&bar>0&&bar%8===0&&bar!==T.lastAutoBar){T.lastAutoBar=bar;Tone.Draw.schedule(autopilot,time)}
  Tone.Draw.schedule(()=>{if(ops.size)UI.layers();if(UI.sel&&UI.sel.live!==UI.insLive)UI.inspect()},time);
 }
 // Unkeyed edits retain their insertion order. A new edit to the same key supersedes its predecessor.
@@ -5704,7 +5807,13 @@ function queue(fn,key=Symbol()){
  else fn(Tone.now(),T.bar)
 }
 function addLayer(l){l.live=false;layers.push(l);if(A.ready)l.voice=makeVoice(l);VIS.addRing(l);
- queue((tm,bar)=>{if(l.sceneWait){l.sceneWait=false;VIEW.dirty=true}l.live=true;l.start=T.barStart;if(!T.playing)applyGains(.018,tm)});UI.layers();UI.cards();return l}
+ queue((tm,bar)=>{if(l.sceneWait){l.sceneWait=false;VIEW.dirty=true}l.live=true;l.start=T.barStart;
+  if(l.vocalOrigin!=null){
+   const offset=((bar-l.vocalOrigin)%l.vocal.bars+l.vocal.bars)%l.vocal.bars;
+   l.start-=offset*roomMeter().steps;l.joinedAt=T.barStart;
+   delete l.vocalOrigin
+  }
+  if(!T.playing)applyGains(.018,tm)});UI.layers();UI.cards();return l}
 function clearSwap(l){
  if(!l.pendingLoop)return;
  l.pendingLoop.voice?.dispose(Tone.now());l.pendingLoop=null;T.ops.delete('swap:'+l.id)
@@ -7945,15 +8054,18 @@ UI.harmony=()=>{const bar=T.bar,c=chordAt(bar),cur=((bar-H.startBar)%H.prog.leng
  Array.from(ms.children).forEach((b,i)=>{b.className='mood'+(i===H.mood?' on':'')+(i===H.queued?' q':'');b.setAttribute('aria-pressed',String(i===H.mood))})};
 function onStep(step,bar,s16,c){const bs=$('beats').children,{steps,pulse}=roomMeter();
  for(let k=0;k<bs.length;k++){bs[k].style.display=k<steps/pulse?'':'none';bs[k].classList.toggle('on',k===Math.floor(s16/pulse))}
- if(s16===0){VIS.chord(c);UI.harmony();UI.rest()}}
+ if(s16===0){VIS.chord(c);UI.harmony();UI.rest()}
+ else if(song.score?.turns?.[scoreBar(bar)]?.at===s16){VIS.chord(c);$('chordNow').textContent=c.name}
+}
 const DEMO_XML="<score-partwise version=\"4.0\">\n  <work>\n    <work-title>Jingle Bells · 副歌</work-title>\n  </work>\n  <part-list>\n    <score-part id=\"P1\">\n      <part-name>Melody</part-name>\n    </score-part>\n  </part-list>\n  <part id=\"P1\">\n    <measure number=\"1\">\n      <attributes>\n        <divisions>2</divisions>\n        <key>\n          <fifths>0</fifths>\n        </key>\n        <time>\n          <beats>4</beats>\n          <beat-type>4</beat-type>\n        </time>\n      </attributes>\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n      </note>\n    </measure>\n    <measure number=\"2\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n      </note>\n    </measure>\n    <measure number=\"3\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>3</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>D</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n    </measure>\n    <measure number=\"4\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>8</duration>\n      </note>\n    </measure>\n    <measure number=\"5\">\n      <harmony>\n        <root>\n          <root-step>F</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>3</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n    </measure>\n    <measure number=\"6\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n    </measure>\n    <measure number=\"7\">\n      <harmony>\n        <root>\n          <root-step>G</root-step>\n        </root>\n        <kind>dominant</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>D</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>D</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n    </measure>\n    <measure number=\"8\">\n      <harmony>\n        <root>\n          <root-step>G</root-step>\n        </root>\n        <kind>dominant</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>D</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n      </note>\n    </measure>\n    <measure number=\"9\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n      </note>\n    </measure>\n    <measure number=\"10\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n      </note>\n    </measure>\n    <measure number=\"11\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>3</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>D</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n    </measure>\n    <measure number=\"12\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>8</duration>\n      </note>\n    </measure>\n    <measure number=\"13\">\n      <harmony>\n        <root>\n          <root-step>F</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>3</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n    </measure>\n    <measure number=\"14\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n    </measure>\n    <measure number=\"15\">\n      <harmony>\n        <root>\n          <root-step>G</root-step>\n        </root>\n        <kind>dominant</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>D</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n    </measure>\n    <measure number=\"16\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>8</duration>\n      </note>\n    </measure>\n  </part>\n</score-partwise>\n";
 const ROUND_XML="<score-partwise version=\"4.0\">\n  <work>\n    <work-title>Frère Jacques · 两只老虎</work-title>\n  </work>\n  <part-list>\n    <score-part id=\"P1\">\n      <part-name>Melody</part-name>\n    </score-part>\n  </part-list>\n  <part id=\"P1\">\n    <measure number=\"1\">\n      <attributes>\n        <divisions>2</divisions>\n        <key>\n          <fifths>0</fifths>\n        </key>\n        <time>\n          <beats>4</beats>\n          <beat-type>4</beat-type>\n        </time>\n      </attributes>\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>D</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n    </measure>\n    <measure number=\"2\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>D</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n    </measure>\n    <measure number=\"3\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n      </note>\n    </measure>\n    <measure number=\"4\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n      </note>\n    </measure>\n    <measure number=\"5\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>A</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n    </measure>\n    <measure number=\"6\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>A</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>1</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n    </measure>\n    <measure number=\"7\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>3</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n      </note>\n    </measure>\n    <measure number=\"8\">\n      <harmony>\n        <root>\n          <root-step>C</root-step>\n        </root>\n        <kind>major</kind>\n      </harmony>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>3</octave>\n        </pitch>\n        <duration>2</duration>\n      </note>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n      </note>\n    </measure>\n  </part>\n</score-partwise>";
 const song={score:null,anchor:0,shift:0,events:new Map(),muted:false,leadId:null,queuedLead:undefined,level:1,instrument:'piano'};
 function roomMeter(){return METERS[song.score?.meter||'4/4']}
 function scoreTonic(){return song.score.tonic+song.shift}
 function scoreBar(bar){return ((bar-song.anchor)%song.score.bars+song.score.bars)%song.score.bars}
-function scoreChord(bar){
-  const {root,kind}=song.score.chords[scoreBar(bar)];
+function scoreChord(bar,step=0){
+  const pos=scoreBar(bar),turn=song.score.turns?.[pos];
+  const {root,kind}=turn&&step>=turn.at?turn:song.score.chords[pos];
   const pc=mod12(scoreTonic()+root);
   const scale=mode();
   let d=scale.indexOf(root);
@@ -7981,7 +8093,8 @@ $('applyChord').onclick=()=>{
   queue(()=>{
     if(!notes||song.score?.notes!==notes)return;
     const chords=song.score.chords.slice();chords[bar]={root,kind};
-    song.score={...song.score,chords,edited:true};$('songStatus').textContent=song.score.title+' · '+song.score.bars+' 小节 · 已编辑和弦';UI.harmony();
+    const turns=song.score.turns?.slice();if(turns)turns[bar]=null;
+    song.score={...song.score,chords,turns,edited:true};$('songStatus').textContent=song.score.title+' · '+song.score.bars+' 小节 · 已编辑和弦';UI.harmony();
   },'scoreChord:'+bar);
   $('scoreMessage').textContent='第 '+(bar+1)+' 小节和弦已选定'+(T.playing?'，下个小节起生效。':'。');
 };
@@ -8053,7 +8166,7 @@ function loadSong(score,shift=0,muted=false,finishPhrase=false,instrument,leadId
     else if(score)VJ.planet(score);
     silenceVocal(song,time);
     for(const id of ['scoreShift','scoreInstrument'])$(id).disabled=!!score?.vocal;
-    Object.assign(song,{score,anchor:bar,shift,muted,leadId,level,lastLevel:undefined,releaseStep:null,events:new Map(score?.notes.map(n=>[n.at,n])||[])});
+    Object.assign(song,{score,anchor:bar,shift,muted,leadId,level,vocalHeldUntil:0,lastLevel:undefined,releaseStep:null,events:new Map(score?.notes.map(n=>[n.at,n])||[])});
     for(const layer of layers){
       adaptLoop(layer);layer.start=T.barStart;
       const ring=VIS.rings.get(layer);if(ring)ring.beads.count=layer.L;
@@ -8076,7 +8189,11 @@ function soundSong(step,time){
   if(song.score?.vocal){
     const local=scoreBar(T.bar)*roomMeter().steps+step-T.barStart;
     if(!local)playVocal(song,song.score.vocal,A.songBus,time);
-    if(scoreOn()&&song.events.has(local))Tone.Draw.schedule(()=>VJ.note=1,time);
+    const note=song.events.get(local);
+    if(note){
+     song.vocalHeldUntil=step+note.len;song.heldPitch=note.pitch;
+     if(scoreOn())Tone.Draw.schedule(()=>VJ.note=1,time)
+    }
     return
   }
   if(!song.score)return;
@@ -10795,57 +10912,82 @@ const BOOTH=(()=>{
 })();
 
 
-// Mono vocal analysis, run off the UI thread. Input and output never leave this tab.
+// Monophonic transcription. Compare several periodicity minima per frame;
+// the cheapest continuous path avoids isolated octave errors on weak syllables.
 function vocalAnalysis(input,rate){
  const stride=Math.max(1,Math.floor(rate/11025)),sr=rate/stride;
  const a=new Float32Array(Math.floor(input.length/stride));
+ let dc=0;
  for(let i=0;i<a.length;i++){
-  let sum=0;for(let j=0;j<stride;j++)sum+=input[i*stride+j];a[i]=sum/stride
+  let sum=0;for(let j=0;j<stride;j++)sum+=input[i*stride+j];
+  dc+=.018*(sum/stride-dc);a[i]=sum/stride-dc
  }
- const low=Math.floor(sr/1000),high=Math.ceil(sr/72),win=2*high,df=new Float32Array(high+1);
- const frames=[],rms=[];
+ const low=Math.floor(sr/1050),high=Math.ceil(sr/68),win=2*high,df=new Float32Array(high+1);
+ const rms=[],path=[];
  for(let k=0;k*sr/100+win+high<a.length;k++){
   const off=Math.round(k*sr/100);let p=0;
   for(let j=0;j<win;j++)p+=a[off+j]**2;
   rms.push(Math.sqrt(p/win))
  }
- const levels=rms.slice().sort((x,y)=>x-y),peak=levels[Math.floor(.96*levels.length)]||0;
- const floor=Math.max(.0015,peak*.045,Math.min(peak*.26,(levels[Math.floor(.1*levels.length)]||0)*2));
+ const levels=rms.slice().sort((x,y)=>x-y),peak=levels[Math.floor(.97*levels.length)]||0;
+ const floor=Math.max(.0015,peak*.034,Math.min(peak*.20,(levels[Math.floor(.1*levels.length)]||0)*1.85));
  for(let k=0;k<rms.length;k++){
-  frames.push(0);if(rms[k]<floor)continue;
-  const off=Math.round(k*sr/100);let acc=0,lag=0;
-  // YIN cumulative mean normalized difference. Prefer the first strong minimum.
-  for(let t=1;t<=high;t++){
+  const off=Math.round(k*sr/100),opts=[];let acc=0;
+  if(rms[k]>=floor)for(let t=1;t<=high;t++){
    let d=0;for(let j=off;j<off+win;j++){const dx=a[j]-a[j+t];d+=dx*dx}
    acc+=d;df[t]=acc?d*t/acc:1;
-   if(t>low+1&&df[t-1]<.16&&df[t]>df[t-1]){lag=t-1;break}
+   if(t<=low+1||df[t-1]>=.27||df[t]<=df[t-1]||df[t-2]<df[t-1])continue;
+   const u=df[t-2],v=df[t-1],w=df[t],f=sr/(t-1+.5*(u-w)/(u+w-2*v||1));
+   if(f<70||f>1010)continue;
+   opts.push({p:69+12*Math.log2(f/440),cost:v*5+opts.length*.24});
+   if(opts.length>=4||v<.009)break
   }
-  if(!lag)continue;
-  const u=df[lag-1],v=df[lag],w=df[lag+1],f=sr/(lag+.5*(u-w)/(u+w-2*v||1));
-  if(f>=73&&f<=970)frames[k]=69+12*Math.log2(f/440)
+  opts.push({p:0,cost:opts.length?1.06:0});
+  const prev=path.at(-1);
+  if(prev)for(const o of opts){
+   let best=Infinity;
+   for(const p of prev){
+    const dist=Math.abs(o.p-p.p),score=p.cost+(o.p&&p.p?Math.min(2.4,.24*dist):dist?.62:0);
+    if(score<best){o.back=p;best=score}
+   }
+   o.cost+=best
+  }
+  path.push(opts)
  }
- const smooth=frames.map((v,k)=>{
-  const q=frames.slice(Math.max(0,k-3),k+4).filter(Boolean).sort((x,y)=>x-y);
-  return q.length>=4?q[q.length>>1]:0
+ const frames=Array(path.length).fill(0);
+ let tail=path.at(-1)?.reduce((a,b)=>a.cost<b.cost?a:b);
+ for(let i=frames.length-1;i>=0;i--){frames[i]=tail.p;tail=tail.back}
+ const median=v=>{v.sort((a,b)=>a-b);return v[v.length>>1]};
+ const smooth=frames.map((v,i)=>{
+  const near=frames.slice(Math.max(0,i-3),i+4).filter(Boolean);
+  return near.length>=4?median(near):0
  });
  const groups=[];
  for(let i=0;i<smooth.length;i++){
   const p=smooth[i];if(!p)continue;
   const last=groups.at(-1);
-  if(last&&i-last.end<=4&&Math.abs(last.sum/last.n-p)<.72){
-   last.sum+=p;last.end=i+1;last.n++
-  }else groups.push({start:i,end:i+1,n:1,sum:p})
+  const transient=last&&last.values.length>=10&&rms[i]<last.peak*.28&&rms[i+3]>rms[i]*2.8;
+  if(last&&!transient&&i-last.end<=3&&Math.abs(last.center-p)<.76){
+   last.values.push(p);last.end=i+1;last.peak=Math.max(last.peak,rms[i]);
+   last.center+=(p-last.center)/Math.min(16,last.values.length)
+  }else groups.push({start:i,end:i+1,values:[p],center:p,peak:rms[i],transient})
  }
  const notes=[],targets=new Float32Array(frames.length);
- for(const g of groups){
-  if(g.n<9)continue;
-  const pitch=Math.round(g.sum/g.n),start=(g.start+2)/100,end=(g.end+2)/100;
-  for(let i=g.start;i<g.end;i++)if(frames[i])targets[i]=pitch;
+ for(const h of groups){
+  if(h.values.length<8||h.peak<floor*1.04)continue;
+  const mid=median(h.values),pitch=Math.round(mid),start=(h.start+2)/100,end=(h.end+2)/100;
+  for(let j=h.start;j<h.end;j++)if(frames[j])targets[j]=pitch;
   const last=notes.at(-1);
-  if(last&&last.pitch===pitch&&start-last.end<.065)last.end=end;
-  else notes.push({start,end,pitch})
+  if(last&&!h.transient&&last.pitch===pitch&&start-last.end<.055)last.end=end;
+  else notes.push({start,end,pitch,mid})
  }
- return {frames,targets,notes}
+ // Trim to the start of the first reliable syllable, keeping the consonant.
+ let onset=notes[0]?.start??Math.max(0,rms.findIndex(x=>x>floor*1.7)*.01);
+ for(let i=Math.round(onset*100)-1;i>=0&&i>=Math.round((notes[0]?.start||onset)*100)-10;i--){
+  if(rms[i]<floor)break;
+  onset=i*.01
+ }
+ return {frames,targets,notes,onset:Math.max(0,onset-.012)}
 }
 // Pitch synchronous grains. Only move voiced epochs, leaving breaths and rests intact.
 function vocalTune(x,sr,analysis,strength){
@@ -10856,7 +10998,7 @@ function vocalTune(x,sr,analysis,strength){
   const i=Math.round(pos*100/sr)-2,mid=frames[i],target=targets[i];
   if(!target||!mid){pos+=sr*.004;anchor=pos;ratio=1;continue}
   const period=sr/(440*2**((mid-69)/12));
-  ratio+=.4*(2**(Math.max(-1,Math.min(1,target-mid))*strength/12)-ratio);
+  ratio+=.4*(2**(Math.max(-6,Math.min(6,target-mid))*strength/12)-ratio);
   anchor+=Math.round((pos-anchor)/period)*period;
   const dest=Math.round(pos),src=Math.round(anchor),radius=Math.round(period);
   for(let j=-radius;j<=radius;j++){
@@ -10869,15 +11011,18 @@ function vocalTune(x,sr,analysis,strength){
  for(let i=0;i<x.length;i++)out[i]=weight[i]>1?out[i]/weight[i]:out[i]+x[i]*(1-weight[i]);
  return out
 }
-function vocalKey(notes){
- const chroma=Array(12).fill(0);
- for(const n of notes)chroma[n.pitch%12]+=n.end-n.start;
- chroma[notes.at(-1).pitch%12]+=.18;
- const profiles=[[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17]];
+
+function vocalKey(notes,prior=-1){
+ if(!notes.length)return Math.max(0,prior);
+ const weights=Array(12).fill(0);
+ for(const n of notes)weights[n.pitch%12]+=Math.pow(n.end-n.start,.78);
+ const sum=weights.reduce((a,b)=>a+b,0);
+ const profiles=[[3,-6,0,-5,1.7,.65,-6,2,-5,.35,-4,.05],[3,-6,.15,1.9,-5,.75,-5,2,.55,-5,.6,-2]];
  let key=0,best=-Infinity;
  for(let i=0;i<24;i++){
-  const p=profiles[+(i>=12)],mean=p.reduce((a,b)=>a+b)/12;
-  const score=chroma.reduce((s,v,j)=>s+v*(p[(j+24-i)%12]-mean),0)/Math.sqrt(p.reduce((s,v)=>s+(v-mean)**2,0));
+  const p=profiles[+(i>=12)];
+  const score=weights.reduce((s,v,j)=>s+v*p[(j+24-i)%12],0)/sum+(i===prior?.64:0)+
+    (i%12===notes.at(-1).pitch%12?.32:0)+(i%12===notes[0].pitch%12?.13:0);
   if(score>best){key=i;best=score}
  }
  return key
@@ -10892,34 +11037,286 @@ function vocalGrid(notes,bpm){
  }
  return grid
 }
-function vocalMidi(grid,bpm){
+function vocalMidi(grid,bpm,meter='4/4',total=0){
  const data=[],delta=v=>{let digits=[v&127];while(v>>=7)digits.unshift((v&127)|128);return digits};
  const tempo=Math.round(6e7/bpm);data.push(0,255,81,3,tempo>>16,tempo>>8&255,tempo&255);
+ const [beats,unit]=meter.split('/').map(Number);data.push(0,255,88,4,beats,Math.log2(unit),unit===8?36:24,8);
  let tick=0;
  for(const n of grid){data.push(...delta((n.at-tick)*120),144,n.pitch,96,...delta(n.len*120),128,n.pitch,0);tick=n.at+n.len}
- data.push(0,255,47,0);const l=data.length;
+ data.push(...delta(Math.max(0,total-tick)*120),255,47,0);const l=data.length;
  return new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,l>>>24,l>>16&255,l>>8&255,l&255,...data])
 }
 
+// A small cyclic sequence model for sung phrases. Work in tonic-relative
+// semitones throughout. All voices, MIDI and the chord strip use this plan.
+function vocalHarmony(score,guide=[],density='auto'){
+ const {steps,pulse}=METERS[score.meter],split=steps===12&&pulse===4?8:steps/2;
+ const roots=score.minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];
+ const pool=roots.map((root,i)=>({root,kind:(score.minor?
+ ['minor','diminished','major','minor','minor','major','major']:
+ ['major','minor','minor','major','major','minor','diminished'])[i]}));
+ if(score.minor)pool.push({root:7,kind:'major'});
+ const spans=[];
+ for(let b=0;b<score.bars;b++){
+  const bar=b*steps;
+  for(const [lo,hi] of [[bar,bar+split],[bar+split,bar+steps]]){
+   const notes=score.notes.filter(n=>n.at<hi&&n.at+n.len>lo);
+   const costs=pool.map(c=>{
+    const tones=qualities[c.kind],reference=guide[b];
+    let sum=0;
+    for(const n of notes){
+     const w=(Math.min(hi,n.at+n.len)-Math.max(lo,n.at))*(n.at%pulse===0?1.25:1);
+     const d=mod12(n.pitch-c.root),rank=tones.indexOf(d);
+     const collision=tones.some(t=>[1,11].includes(mod12(t-d)));
+     sum+=w*([1,.91,.88][rank]??(collision?-.78:-.18))
+    }
+    return sum/(hi-lo)+(notes.length?(.055*(c.root===0)-.18*(c.kind==='diminished')+
+     (reference&&mod12(reference.root-score.tonic)===c.root&&reference.kind.startsWith(c.kind)?.18:0)):0)
+   });
+   spans.push({costs,empty:!notes.length})
+  }
+ }
+ const link=(a,b,i)=>{
+  if(a===b)return 0;
+  if(spans[i].empty)return -100;
+  if(i%2&&density==='bar')return -100;
+  const d=mod12(pool[b].root-pool[a].root);
+  return -(i%2?(density==='half'?.21:.72):.19)+([5,7].includes(d)?.09:[3,4,8,9].includes(d)?.05:0)
+ };
+ let best=-Infinity,choice;
+ for(let start=0;start<pool.length;start++){
+  let scores=pool.map((_,j)=>j===start?spans[0].costs[j]:-Infinity);
+  const pred=[];
+  for(let i=1;i<spans.length;i++){
+   pred[i]=[];
+   scores=pool.map((_,j)=>{
+    let high=-Infinity;
+    scores.forEach((v,k)=>{const s=v+link(k,j,i);if(s>high){high=s;pred[i][j]=k}});
+    return high+spans[i].costs[j]
+   })
+  }
+  scores.forEach((v,j)=>{
+   const total=v+.58*link(j,start,0);
+   if(total<=best)return;
+   best=total;choice=[];
+   for(let i=spans.length-1;i>=0;i--){choice[i]=j;if(i)j=pred[i][j]}
+  })
+ }
+ score.chords=[];score.turns=[];
+ for(let i=0;i<choice.length;i+=2){
+  score.chords.push(pool[choice[i]]);
+  score.turns.push(choice[i]===choice[i+1]?null:{...pool[choice[i+1]],at:split})
+ }
+ return score
+}
+function vocalPhrases(analysis,beat){
+ const result=[];
+ analysis.notes.forEach((n,i,ns)=>{
+  if(!i||n.start-ns[i-1].end>=Math.max(.22,beat*.54))result.push(n.start)
+ });
+ return result
+}
+// Project the original take, never a previously stretched copy.
+function vocalMap(take){
+ const {settings:p,analysis:a,pcm,sr,barSec}=take;
+ const trim=p.trim?a.onset:0,span=pcm.length/sr-trim,duration=p.bars*barSec;
+ const scale=p.stretch?duration/Math.max(.05,span):1;
+ const knots=[[trim,p.offset/1000]];
+ for(let i=1;i<take.phrases.length;i++){
+  const t=take.phrases[i],to=(t-trim)*scale+(p.offset+(p.shifts[i]||0))/1000;
+  // Pin the preceding phrase. Absorb changes in the breath before the next
+  // entrance so moving a later phrase cannot drag earlier notes along.
+  const prev=take.phrases[i-1],left=knots.at(-1);
+  const old=(p.shifts[i-1]||0)/1000;
+  const end=a.notes.filter(n=>n.start<t).at(-1)?.end??prev;
+  const anchor=Math.min(t-.025,Math.max(prev,Math.min(end,trim+(to-p.offset/1000-old-.04)/scale)));
+  if(anchor>left[0]+.002)knots.push([anchor,Math.max(left[1]+.002,(anchor-trim)*scale+p.offset/1000+old)]);
+  knots.push([t,Math.max(knots.at(-1)[1]+.015,to)])
+ }
+ knots.push([span+trim,Math.max(knots.at(-1)[1]+.02,span*scale+p.offset/1000)]);
+ function convert(t,reverse=false){
+  const k=+reverse,h=1-k;
+  let j=1;while(j<knots.length-1&&t>knots[j][k])j++;
+  const left=knots[j-1],right=knots[j];
+  return left[h]+(t-left[k])*(right[h]-left[h])/Math.max(.00001,right[k]-left[k])
+ }
+ const notes=[];
+ a.notes.forEach((n,id)=>{
+  const start=Math.max(0,convert(n.start)),end=Math.min(duration,convert(n.end));
+  if(end-start>.038)notes.push({id,start,end,pitch:p.pitches[id]??n.pitch})
+ });
+ return {notes,trim,duration,knots,convert}
+}
+// Waveform similarity overlap-add for manual phrase stretching. The default
+// equal-speed path copies samples without resampling or changing the pitch.
+function vocalRender(take,map){
+ const {analysis:a,settings:p,sr,pcm}=take;
+ const targets=a.targets.slice();
+ let changed=false;
+ a.notes.forEach((n,i)=>{
+  if(p.pitches[i]==null||p.pitches[i]===n.pitch)return;
+  changed=true;
+  for(let k=Math.round(n.start*100)-2;k<Math.round(n.end*100)-2;k++)if(targets[k])targets[k]=p.pitches[i]
+ });
+ let strength=p.tune/100;
+ if(changed){
+  for(let i=0;i<targets.length;i++)if(targets[i]&&a.frames[i]){
+   const base=a.targets[i];
+   targets[i]=targets[i]-base+a.frames[i]+(base-a.frames[i])*strength
+  }
+  strength=1
+ }
+ const x=vocalTune(pcm,sr,{frames:a.frames,targets},strength);
+ const y=new Float32Array(Math.round(map.duration*sr));
+ const start=Math.round(map.trim*sr),dest=Math.round(p.offset*sr/1000);
+ if(!p.stretch&&!p.shifts.some(Boolean)){
+  if(dest<y.length)y.set(x.subarray(start+Math.max(0,-dest),start+y.length-dest),Math.max(0,dest))
+ }else{
+  const hop=Math.round(.022*sr),range=Math.round(.009*sr);
+  for(let pos=Math.max(0,dest);pos<y.length;pos+=hop){
+   const target=Math.round(map.convert(pos/sr,true)*sr);if(target>=x.length)break;
+   let point=Math.max(start,target),best=-Infinity;
+   if(pos>Math.max(0,dest)){
+    for(let j=Math.max(start,target-range);j<Math.min(x.length-hop,target+range);j+=4){
+     let product=0,energy=1e-8;
+     for(let k=0;k<hop&&pos+k<y.length;k+=10){const v=x[j+k];product+=v*y[pos+k];energy+=v*v}
+     const fit=product/Math.sqrt(energy)-.0001*Math.abs(j-target)/range;
+     if(fit>best){best=fit;point=j}
+    }
+   }
+   for(let k=0;k<hop*2&&pos+k<y.length&&point+k<x.length;k++){
+    const mix=pos===Math.max(0,dest)||k>=hop?1:k/hop;
+    y[pos+k]+=(x[point+k]-y[pos+k])*mix
+   }
+  }
+ }
+ const fade=Math.min(Math.round(.006*sr),y.length>>1);
+ for(let j=0;j<fade;j++){y[j]*=j/fade;y[y.length-1-j]*=j/fade}
+ return y
+}
+// The transport calls this hook in advance of each downbeat. The mic has a
+// separate, never-monitored audio graph. Timestamp PCM instead of timing a codec.
+let vocalDownbeat=null;
+function vocalClock(){
+ const meter=song.score?.meter||'4/4',bpm=Number($('bpmOut').value),m=METERS[meter];
+ const minor=['aeo','dor','hmi','phr'].includes(md().mode);
+ return {meter,bpm,barSec:m.steps*15/bpm,beats:m.steps/m.pulse,prior:md().key+(minor?12:0)}
+}
+function guideChord(bar){
+ const c=chordAt(bar);
+ return {root:mod12(c.root??ct(c,0,3)),kind:c.minor?'minor':'major'}
+}
+async function microphoneTap(ctx,mic,send){
+ const input=ctx.createMediaStreamSource(mic),silent=ctx.createGain();
+ silent.gain.value=0;silent.connect(ctx.destination);
+ let node;
+ try{
+  if(!ctx.audioWorklet)throw Error();
+  if(!voiceWorklets.has(ctx)){
+   const code=`class VocalPCM extends AudioWorkletProcessor{
+    constructor(){super();this.block=new Float32Array(1024);this.n=0;this.port.onmessage=()=>this.done=true}
+    process(inputs){
+     if(this.done)return false;
+     const mono=inputs[0][0];
+     if(mono)for(let i=0;i<mono.length;i++){
+      if(!this.n)this.at=currentFrame+i;
+      this.block[this.n++]=mono[i];
+      if(this.n===1024){this.port.postMessage([this.at,this.block]);this.n=0}
+     }
+     return true
+    }
+   }registerProcessor('vocal-pcm',VocalPCM)`;
+   const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+   try{await ctx.audioWorklet.addModule(url);voiceWorklets.add(ctx)}finally{URL.revokeObjectURL(url)}
+  }
+  node=new AudioWorkletNode(ctx,'vocal-pcm');
+  node.port.onmessage=e=>send(...e.data)
+ }catch{
+  node=ctx.createScriptProcessor(1024,1,1);
+  node.onaudioprocess=e=>send(Math.round(ctx.currentTime*ctx.sampleRate)-1024,e.inputBuffer.getChannelData(0))
+ }
+ input.connect(node);node.connect(silent);
+ return ()=>{
+  if(node.port){node.port.onmessage=null;node.port.postMessage('stop');node.port.close()}
+  else node.onaudioprocess=null;
+  input.disconnect();node.disconnect();silent.disconnect()
+ }
+}
+const voiceWorklets=new WeakSet();
+function vocalPlan(take,main){
+ const map=vocalMap(take),p=take.settings,m=METERS[take.meter],limit=m.steps*p.bars;
+ const grid=vocalGrid(map.notes,take.bpm).filter(n=>n.at<limit);
+ for(const n of grid)n.len=Math.min(n.len,limit-n.at);
+ const k=p.key,sc={title:p.format==='pcm'?'我的人声':'哼唱 MIDI',meter:take.meter,tonic:k%12,minor:k>=12,inferred:true,
+  bars:p.bars,notes:grid.map(n=>({...n,pitch:n.pitch-k%12}))};
+ if(main)vocalHarmony(sc,take.guide,p.density);
+ else{
+  sc.chords=Array.from({length:p.bars},(_,i)=>{
+   const ref=take.guide[i%take.guide.length];
+   return {root:mod12(ref.root-sc.tonic),kind:ref.kind}
+  });
+  sc.turns=[]
+ }
+ return {map,grid,sc}
+}
+// Preview the same timing, pitches and changes used by the sequencer.
+// Render one complete buffer so even the longest review is sample-looped.
+function vocalPreview(take,plan,pcm,chords){
+ const {sc,grid}=plan,sr=take.sr,p=take.settings,step=15/take.bpm;
+ const y=p.format==='pcm'?pcm.slice():new Float32Array(Math.round(plan.map.duration*sr));
+ function sound(pitch,at,len,level,instrument){
+  const offset=Math.round(at*step*sr),length=Math.min(y.length-offset,Math.round(len*step*sr));
+  const omega=2*Math.PI*440*2**((pitch-69)/12)/sr;
+  const env=instrument||{attack:.045,sustain:.44,decay:.44,partials:[1,.16,.05]};
+  for(let j=0;j<length;j++){
+   const t=j/sr,gain=Math.min(1,t/env.attack,(length-j)/(.045*sr))*(env.sustain+(1-env.sustain)*Math.exp(-3*t/env.decay));
+   for(let h=0;h<env.partials.length;h++)y[offset+j]+=level*gain*env.partials[h]*Math.sin(omega*j*(h+1))
+  }
+ }
+ if(p.format==='midi')for(const n of grid)sound(n.pitch,n.at,n.len,.31,scoreInstruments[p.instrument]);
+ if(chords)sc.chords.forEach((c,i)=>{
+  const start=i*METERS[sc.meter].steps,size=METERS[sc.meter].steps,turn=sc.turns[i];
+  function pad(ch,at,len){
+   for(const tone of qualities[ch.kind]){
+    const pitch=48+mod12(sc.tonic+ch.root)+tone;
+    sound(pitch>65?pitch-12:pitch,at,len,.074)
+   }
+  }
+  pad(c,start,turn?turn.at:size);if(turn)pad(turn,start+turn.at,size-turn.at)
+ });
+ return y
+}
 // Recorded audio follows the same mix buses (including mute, solo and scratch).
 const vocalSources=new WeakMap();
 function silenceVocal(owner,time){
  const src=vocalSources.get(owner);
  if(src){try{src.stop(time)}catch{}vocalSources.delete(owner)}
 }
-function playVocal(owner,take,out,time){
+function playVocal(owner,take,out,time,phase=0){
  silenceVocal(owner,time);
  const ctx=Tone.getContext().rawContext,src=ctx.createBufferSource();
- src.buffer=take.buffer;
+ let buffer=take.buffer;
+ // Refit only when tempo/meter actually changes. Preserve pitch with the same
+ // overlap-add renderer as manual edits and cache repeated playback.
+ const target=take.bars*roomMeter().steps*15/Number($('bpmOut').value);
+ if(Math.abs(target-buffer.duration)>.002){
+  const original=buffer,duration=original.duration;
+  if(Math.abs((take.fit?.duration||0)-target)>.002){
+   const sr=original.sampleRate;
+   const y=vocalRender({pcm:original.getChannelData(0),sr,analysis:{notes:[],targets:[]},settings:{stretch:true,tune:0,offset:0}},
+    {duration:target,trim:0,convert:t=>t*duration/target});
+   take.fit=ctx.createBuffer(1,y.length,sr);take.fit.copyToChannel(y,0)
+  }
+  buffer=take.fit
+ }
+ src.buffer=buffer;
  Tone.connect(src,out);
  src.onended=()=>{src.disconnect();if(vocalSources.get(owner)===src)vocalSources.delete(owner)};
- vocalSources.set(owner,src);src.start(time)
+ vocalSources.set(owner,src);src.start(time,phase*buffer.duration)
 }
 function vocalLayer(take,fi){
  const l=makeLoop(fi,take.seed,0);
  const steps=Array(take.bars*16).fill(null);
- for(const n of take.grid)steps[n.at]={v:.8,len:n.len,pitch:n.pitch,rel:0,d:0,r:1};
- if(!take.grid.length)steps[0]={v:.8,len:1,rel:0};
  Object.assign(l,{vocal:take,baseSteps:steps,flash:new Float32Array(steps.length),adj:'本地录音',name:take.buffer?'人声采样':'哼唱 MIDI',vol:.86});
  l.tags.bars=take.bars;adaptLoop(l);return l
 }
@@ -10937,186 +11334,391 @@ function vocalVoice(l){
  }}
 }
 function setupVocals(){
- const dialog=$('voiceDialog'),record=$('voiceRecord'),role=$('voiceRole'),fmt=$('voiceFormat'),duration=$('voiceDuration'),chart=$('voiceChart'),g=chart.getContext('2d'),status=$('voiceStatus'),scale=$('voiceScale'),instrument=$('voiceInstrument'),amount=$('voiceTune'),listen=$('voiceListen');
- let ctx,stream,rec,until,timer,wasPlaying,preview,worker,generation=0,data,analysis,bpm,grid,sampleRate,cache,tuneValue;
- const seconds=()=>parseInt(duration.value),main=()=>role.value==='main',isMidi=()=>fmt.value==='midi';
- for(let i=0;i<24;i++)scale.add(new Option(NOTE[i%12]+(i>=12?' 小调':' 大调'),i));
- for(const [id,p] of Object.entries(scoreInstruments))instrument.add(new Option(p.name,id));
- instrument.value='piano';
- function draw(pcm,notes=[],cursor=-1){
-  g.clearRect(0,0,800,190);
-  const limit=pcm?pcm.length/sampleRate:seconds();
-  g.fillStyle='#a1c7ee1a';
-  for(let i=0;i<limit*bpm/60;i++)g.fillRect(i*60/bpm/limit*800,0,i%4?1:3,190);
-  if(pcm){
-   const step=pcm.length/400;
-   g.fillStyle='#85adc655';
-   for(let k=0;k<400;k++){
-    let peak=0;
-    for(let j=Math.floor(step*k);j<step*(k+1);j+=3)peak=Math.max(peak,Math.abs(pcm[j]));
-    const y=Math.min(86,peak*95);g.fillRect(2*k,95-y,1,2*y+1)
-   }
-  }
-  const pitches=notes.map(n=>n.pitch),base=Math.min(...pitches)-1,range=Math.max(...pitches)+1-base;
-  g.fillStyle='#95f0dc';
-  for(const n of notes)g.fillRect(n.start/limit*800,167-(n.pitch-base)/range*150,Math.max(2,(n.end-n.start)/limit*800-2),6);
-  if(cursor>=0){g.fillStyle='#ff91a6';g.fillRect(cursor*798,0,3,190)}
+ const dialog=$('voiceDialog'),record=$('voiceRecord'),role=$('voiceRole'),fmt=$('voiceFormat'),duration=$('voiceDuration'),chart=$('voiceChart'),g=chart.getContext('2d'),status=$('voiceStatus'),scale=$('voiceScale'),instrument=$('voiceInstrument'),amount=$('voiceTune'),listen=$('voiceListen'),clock=$('voiceClock'),info=$('vInfo'),back=$('voiceBacking');
+ const takes=[];
+ let current=null,plan=null,selected=-1,phr=0,serial=0,backing=true,ctx,mic,detach,session,worker,preview,renderId=0,token=0,phase='idle',before=false,hitboxes=[],entered=false;
+ const main=()=>role.value==='main',pressed=(e,b)=>e.setAttribute('aria-pressed',String(b)),bars=()=>duration.value.startsWith('b')?Number(duration.value.slice(1)):0;
+ const seconds=c=>bars()?bars()*c.barSec:Number(duration.value);
+ const setPhase=s=>{
+  phase=s;dialog.classList.toggle('busy',s!=='idle');dialog.classList.toggle('review',!!current);
+  $('voiceResult').hidden=!current||s!=='idle';$('voiceImport').hidden=s!=='idle';
+  $('vTakes').hidden=takes.length<2||s!=='idle';
+  $('voiceSummary').hidden=!current||s!=='idle'||!main();
+  record.textContent=s==='idle'?(current?'再录一条':'开始录制'):s==='record'?'结束录制':'取消';
+ };
+ const message=s=>status.textContent=s;
+ function monitor(on){
+  if(A.vocalMonitor)A.vocalMonitor.gain.rampTo(on?1:0,.018)
  }
- function makeScore(){
-  const k=Number(scale.value),tonic=k%12;
-  const sc={title:isMidi()?'哼唱 MIDI':'我的人声',meter:'4/4',tonic,minor:k>=12,inferred:true,
-   bars:Math.max(1,Math.ceil(Math.max(data.length/sampleRate*bpm/15,...grid.map(n=>n.at+n.len))/16-1e-5)),
-   notes:grid.map(n=>({...n,pitch:n.pitch-tonic}))};
-  sc.chords=inferChords(sc);
-  for(let i=1;i<sc.bars;i++)if(!sc.notes.some(n=>n.at<(i+1)*16&&n.at+n.len>i*16))sc.chords[i]=sc.chords[i-1];
-  return sc
+ function quietPreview(){
+  if(preview){preview.stop();preview.disconnect();preview=null}
+  listen.textContent='循环试听';cancelAnimationFrame(renderId)
  }
- function stopListen(){
-  if(preview){preview.stop();preview=null}
-  listen.textContent='试听'
- }
- function update(){
-  stopListen();$('voiceAmount').textContent=amount.value+'%';
-  if(!analysis)return;
-  const sc=makeScore(),valid=grid.length>0;
-  scale.hidden=!main()||!valid;instrument.hidden=!isMidi();$('voicePitch').hidden=isMidi()||!valid;
-  $('voiceExport').disabled=!valid;listen.disabled=!valid&&isMidi();
-  $('voiceApply').disabled=!valid&&(main()||isMidi());
-  $('voiceSummary').textContent=main()&&valid?'建议和弦 · '+sc.chords.slice(0,6).map(c=>NOTE[mod12(c.root+sc.tonic)]+suffix[c.kind]).join('  /  ')+(sc.bars>6?' …':'')+'　·　自动配器':main()?'试着哼长一点，或选配器保留原声。':'作为独立音轨加入，保留当前主奏与和弦。';
-  status.textContent=valid?grid.length+' 个音符 · '+bpm+' BPM · 十六分量化 · '+(data.length/sampleRate).toFixed(1)+' 秒':'没有检测到稳定音高。';
- }
- function buffer(){
-  if(cache&&tuneValue===amount.value)return cache;
-  const pcm=vocalTune(data,sampleRate,analysis,Number(amount.value)/100);
-  cache=ctx.createBuffer(1,pcm.length,sampleRate);cache.copyToChannel(pcm,0);tuneValue=amount.value;return cache
- }
- function release(){
-  clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;
-  if(rec){rec.onstop=rec.ondataavailable=null;if(rec.state!=='inactive')rec.stop();rec=null}
+ function stopCapture(){
+  vocalDownbeat=null;cancelAnimationFrame(renderId);
+  if(session)clearTimeout(session.timeout);
+  session=null;detach?.();detach=null;
+  mic?.getTracks().forEach(t=>t.stop());mic=null;
   worker?.terminate();worker=null
  }
- function busy(on){
-  record.disabled=on;duration.disabled=on;$('voiceImport').hidden=on;
-  record.textContent=analysis?'● 重新录制':'● 开始录制'
- }
- function fail(msg){release();busy(false);$('voiceResult').hidden=!analysis;status.textContent=msg}
- async function ready(){
+ async function context(){
   if(!ctx||ctx.state==='closed')ctx=new (window.AudioContext||window.webkitAudioContext)();
-  const resume=ctx.resume();
-  if(T.playing)await togglePlay();
-  await resume
+  await ctx.resume();return ctx
  }
- async function processAudio(blob,token){
-  if(token!==generation)return;
-  release();busy(true);status.textContent='正在提取音高…';
-  try{
-   const buf=await ctx.decodeAudioData(await blob.arrayBuffer());
-   if(token!==generation)return;
-   const sr=buf.sampleRate,x=buf.getChannelData(0).slice(0,sr*seconds());
-   if(x.length<.22*sr)throw Error();
-   let peak=.0001;
-   for(let i=0;i<x.length;i++)peak=Math.max(peak,Math.abs(x[i]));
-   for(let i=0;i<x.length;i++)x[i]*=Math.min(6,.82/peak)*Math.min(1,i/(sr*.01),(x.length-1-i)/(sr*.018));
-   const url=URL.createObjectURL(new Blob(['onmessage=e=>postMessage(('+vocalAnalysis.toString()+')(...e.data))'],{type:'text/javascript'}));
-   try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
-   worker.onmessage=e=>{
-    if(token!==generation)return;
-    release();analysis=e.data;sampleRate=sr;data=x;cache=null;grid=vocalGrid(analysis.notes,bpm);
-    scale.value=grid.length?vocalKey(analysis.notes):0;
-    $('voiceResult').hidden=false;$('voiceClock').textContent=bpm+' BPM';
-    draw(x,analysis.notes);busy(false);update()
-   };
-   worker.onerror=()=>fail('无法分析，请重新录制。');worker.postMessage([x,sr])
-  }catch{if(token===generation)fail('录音太短或格式无法读取，请再试一次。')}
+ const pro=on=>{
+  dialog.classList.toggle('pro',on);pressed($('vPro'),on);pressed($('vBasic'),!on);
+  paint()
+ };
+ $('vBasic').onclick=()=>pro(false);$('vPro').onclick=()=>pro(true);
+ for(let i=0;i<24;i++)scale.add(new Option(NOTE[i%12]+(i>=12?' 小调':' 大调'),i));
+ for(const [id,p] of Object.entries(scoreInstruments))instrument.add(new Option(p.name,id));
+ for(let i=1;i<=48;i++)$('vBars').add(new Option(i+' 小节',i));
+ function paint(progress=-1,count=0){
+  if(!dialog.open)return;
+  const active=phase!=='idle',take=active?null:current,c=take||session||vocalClock();
+  const width=chart.clientWidth||400,h=chart.clientHeight||138,d=Math.min(devicePixelRatio||1,2);
+  if(chart.width!==Math.round(width*d)||chart.height!==Math.round(h*d)){
+   chart.width=Math.round(width*d);chart.height=Math.round(h*d)
+  }
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,width,h);
+  const n=take?take.settings.bars:Math.max(.1,(session?.duration||seconds(c))/c.barSec);
+  $('vMeter').textContent=c.bpm+' BPM　·　'+c.meter;
+  const bw=(width-2)/n,mid=h*.56;
+  const line=(x,from,to,color,w=1)=>{g.fillStyle=color;g.fillRect(x,from,w,to-from)};
+  g.font='10px ui-monospace, monospace';g.textAlign='left';
+  const skip=Math.max(1,Math.ceil(24/bw));
+  for(let i=0;i<n;i++){
+   const x=i*bw+1;
+   if(progress>=0&&Math.floor(progress*n)===i){g.fillStyle='#83edcf0e';g.fillRect(x,27,bw,h-36)}
+   if(i%skip===0){g.fillStyle=progress>=0&&Math.floor(progress*n)===i?'#99f0dd':'#829ba7';g.fillText(String(i+1).padStart(2,'0'),x+4,19)}
+   if(session?.guide[i]&&bw>32&&backing){
+    const ch=session.guide[i];g.fillStyle='#a7ddcf';g.fillText(NOTE[ch.root]+suffix[ch.kind],x+22,19)
+   }
+   line(x,26,h-10,'#adcacc36');
+   for(let j=1;j<c.beats&&bw>32;j++)line(x+bw*j/c.beats,31,h-12,'#adcacc10')
+  }
+  line(width-1,26,h-10,'#adcacc30');
+  hitboxes=[];
+  const data=take?.pcm||session?.pcm;
+  if(data){
+   const peaks=take?.peaks||session.peaks;
+   for(let i=1;i<width;i+=2.5){
+    const t=take?plan.map.convert(i/width*plan.map.duration,true):i/width*c.duration;
+    if(t<(take?plan.map.trim:0))continue;
+    let amp=0;
+    const start=Math.floor(t*100),length=Math.max(1,Math.ceil(250*n*c.barSec/width));
+    for(let j=start;j<start+length;j++)amp=Math.max(amp,peaks[j]||0);
+    const size=1+Math.min((h-44)/2,amp*58);
+    line(i,mid-size,mid+size,take?'#639aa168':'#ff949fcc',1.5)
+   }
+  }else{
+   for(let x=0;x<width;x+=4)line(x,mid-1,mid+1,'#81b5b4aa',2)
+  }
+  if(take){
+   const {map}=plan,ps=map.notes.map(n=>n.pitch),lo=Math.min(...ps)-2,hi=Math.max(...ps)+2;
+   for(const n of map.notes){
+    const x=n.start/map.duration*width,y=mid-(n.pitch-(hi+lo)/2)*Math.min(12,(h-42)/(hi-lo)),w=Math.max(3,(n.end-n.start)*width/map.duration-1);
+    g.fillStyle=n.id===selected&&dialog.classList.contains('pro')?'#ffb29f':'#90f5dc';
+    g.beginPath();g.roundRect(x,y-3,w,6,3);g.fill();hitboxes.push({x,y,w,id:n.id})
+   }
+   if(dialog.classList.contains('pro'))take.phrases.forEach((t,i)=>{
+    const x=map.convert(t)/map.duration*width;
+    if(i){line(x,27,h-9,i===phr?'#fbc79e':'#fbc79e6a');g.fillStyle='#ffcca3';g.fillRect(x,26,4,4)}
+   })
+  }
+  if(progress>=0)line(Math.min(width-2,progress*width),24,h-7,preview?'#e3fff9':'#ff98a2',2);
+  if(count>0){
+   g.fillStyle='#081016ac';g.fillRect(0,24,width,h-32);
+   g.textAlign='center';g.font='500 52px ui-sans-serif, sans-serif';g.fillStyle='#ffdee0';g.fillText(count,width/2,mid+15)
+  }
  }
- function open(){
-  wasPlaying=T.playing;bpm=Number($('bpmOut').value);role.value='main';fmt.value='pcm';amount.value=0;
-  $('voiceResult').hidden=true;$('voiceClock').textContent=bpm+' BPM';
-  status.textContent='点击录制后伴奏暂停，结束后可试听。';busy(false);draw();dialog.showModal()
+ function redraw(){
+  if(phase!=='idle')return;
+  const take=current;setPhase('idle');
+  $('vTakes').replaceChildren();
+  takes.forEach(t=>{
+   const b=document.createElement('button');b.textContent='录音 '+String(t.id).padStart(2,'0');
+   pressed(b,t===take);b.onclick=()=>activate(t);$('vTakes').append(b)
+  });
+  if(!take){
+   monitor(backing&&before);const c=vocalClock();clock.textContent=seconds(c).toFixed(1)+' s';info.textContent='预备 1 小节';message('准备录制');paint();return
+  }
+  const p=take.settings;
+  plan=vocalPlan(take,main());
+  const {grid,sc,map}=plan,valid=grid.length>0;
+  const note=take.analysis.notes[selected];
+  const pitch=note&&(p.pitches[selected]??note.pitch);
+  const name=c=>NOTE[mod12(sc.tonic+c.root)]+suffix[c.kind];
+  const summary=$('voiceSummary');summary.replaceChildren();
+  if(main()&&valid)sc.chords.forEach((c,i)=>{
+   const s=document.createElement('span');s.title='第 '+(i+1)+' 小节';
+   s.textContent=name(c)+(sc.turns[i]?' › '+name(sc.turns[i]):'');summary.append(s)
+  });
+  summary.hidden=!main()||!valid;
+  scale.hidden=$('vDensity').hidden=!main()||!valid;
+  instrument.hidden=p.format!=='midi';$('voicePitch').hidden=p.format==='midi'||!valid;
+  $('voiceAmount').textContent=p.tune+'%';
+  $('voiceExport').disabled=!valid;listen.disabled=!valid&&p.format==='midi';
+  $('voiceApply').disabled=!valid&&(main()||p.format==='midi');
+  $('vNoteRow').hidden=!valid;
+  $('vSelected').textContent=note?'音符 '+(selected+1)+' · '+NOTE[pitch%12]+(Math.floor(pitch/12)-1):'点音符校音';
+  $('vSplit').hidden=!note||selected===0;
+  $('vSplit').textContent=note&&take.phrases.includes(note.start)?'合并前句':'从此分句';
+  $('vDown').disabled=!note||pitch<=note.pitch-5;
+  $('vUp').disabled=!note||pitch>=note.pitch+5;
+  $('vRestore').disabled=!note||pitch===note.pitch;
+  const offset=phr?(p.shifts[phr]||0):p.offset;
+  $('vMs').textContent=(offset>0?'+':'')+offset+' ms';$('vOffset').value=offset;
+  clock.textContent=p.bars+' 小节 · '+map.duration.toFixed(1)+' s';
+  message(valid?(main()?NOTE[sc.tonic]+(sc.minor?' 小调':' 大调'):'随当前伴奏')+' · '+grid.length+' 音':'未识别到稳定音高，可用原声作配器');
+  info.textContent=map.trim>.04?'已裁 '+map.trim.toFixed(2)+' s':'录音 '+String(take.id).padStart(2,'0');
+  if(!p.stretch&&map.knots.at(-1)[1]>map.duration+.05)info.textContent='超出部分已裁切';
+  paint()
  }
- $('openVoice').onclick=open;
- $('roomVoice').onclick=open;
- $('voiceClose').onclick=()=>dialog.close();
- dialog.onclose=()=>{
-  generation++;release();stopListen();cache=data=analysis=grid=null;
-  ctx?.close().catch(()=>{});ctx=null;
-  if(wasPlaying&&!T.playing)togglePlay()
+ function activate(t){
+  quietPreview();current=t;selected=-1;phr=0;
+  if(t){
+   const p=t.settings;
+   role.value=p.role;fmt.value=p.format;scale.value=p.key;amount.value=p.tune;instrument.value=p.instrument;
+   $('vDensity').value=p.density;$('vTrim').checked=p.trim;$('vFit').checked=p.stretch;$('vBars').value=p.bars;
+   const list=$('vPhrase');list.replaceChildren(new Option('整体偏移',0));
+   for(let i=1;i<t.phrases.length;i++)list.add(new Option('第 '+(i+1)+' 句',i))
+  }
+  redraw()
+ }
+ function edit(){
+  if(!current)return;
+  const resume=!!preview;quietPreview();redraw();
+  if(resume)playReview()
+ }
+ function modifyPitch(delta){
+  if(selected<0||!current)return;
+  const p=current.settings,n=current.analysis.notes[selected];
+  p.pitches[selected]=delta===0?n.pitch:Math.max(n.pitch-5,Math.min(n.pitch+5,(p.pitches[selected]??n.pitch)+delta));
+  edit()
+ }
+ chart.onclick=e=>{
+  if(!current||!dialog.classList.contains('pro')||phase!=='idle')return;
+  const r=chart.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const dist=b=>Math.hypot(Math.max(0,b.x-x,x-b.x-b.w),b.y-y);
+  const b=hitboxes.sort((a,b)=>dist(a)-dist(b))[0];selected=b&&dist(b)<25?b.id:-1;redraw()
  };
- addEventListener('pagehide',()=>{if(dialog.open){wasPlaying=false;dialog.close();generation++;release()}});
- dialog.addEventListener('keydown',e=>e.stopPropagation());
- duration.onchange=()=>{if(!analysis)draw()};
- for(const el of [role,fmt,scale,instrument,amount])el.oninput=update;
- record.onclick=async()=>{
-  if(rec?.state==='recording'){rec.stop();clearInterval(timer);record.disabled=true;return}
-  const token=++generation;stopListen();busy(true);status.textContent='请允许浏览器使用麦克风…';
-  try{
-   await ready();if(token!==generation)return;
-   const mic=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
-   if(token!==generation){mic.getTracks().forEach(t=>t.stop());return}
-   stream=mic;rec=new MediaRecorder(mic);const parts=[];
-   rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-   rec.onstop=()=>processAudio(new Blob(parts,{type:parts[0]?.type||rec.mimeType}),token);
-   rec.onerror=()=>fail('麦克风中断，请重新录制。');
-   const analyser=ctx.createAnalyser();analyser.fftSize=1024;ctx.createMediaStreamSource(mic).connect(analyser);
-   const wave=new Float32Array(1024);
-   rec.start();until=performance.now()+seconds()*1000;
-   $('voiceResult').hidden=true;record.disabled=false;record.textContent='■ 结束录制';status.textContent='正在录制 · 可提前结束';
-   timer=setInterval(()=>{
-    const remaining=Math.max(0,(until-performance.now())/1000);
-    $('voiceClock').textContent=remaining.toFixed(1)+' s';draw(null,[],1-remaining/seconds());
-    const phase=(seconds()-remaining)*bpm/60;
-    g.fillStyle='rgba(141,245,222,'+Math.exp(-6*(phase%1))+')';g.fillRect(0,0,800,8);
-    analyser.getFloatTimeDomainData(wave);g.strokeStyle='#8ef8df';g.lineWidth=2;g.beginPath();
-    wave.forEach((v,i)=>g.lineTo(i*800/wave.length,95+v*160));g.stroke();
-    if(!remaining&&rec?.state==='recording'){clearInterval(timer);record.disabled=true;rec.stop()}
-   },40)
-  }catch{if(token===generation)fail('未能开启麦克风。请检查权限，或导入一段音频。')}
+ $('vSplit').onclick=()=>{
+  const t=current,s=t.settings,at=t.analysis.notes[selected].start;
+  const i=t.phrases.indexOf(at);
+  const old=new Map(t.phrases.map((time,j)=>[time,s.shifts[j]||0]));
+  if(i>0)t.phrases.splice(i,1);else if(i<0){t.phrases.push(at);t.phrases.sort((a,b)=>a-b)}
+  s.shifts=t.phrases.map(time=>old.get(time)||0);
+  const id=selected;activate(t);selected=id;phr=Math.max(0,t.phrases.indexOf(at));$('vPhrase').value=phr;edit()
  };
- $('voiceFile').onchange=async e=>{
-  const file=e.target.files[0];e.target.value='';if(!file)return;
-  if(file.size>24*1024*1024){status.textContent='请选择 24 MB 以内的音频片段。';return}
-  const token=++generation;stopListen();busy(true);
-  try{await ready();await processAudio(file,token)}catch{if(token===generation)fail('未能读取音频。')}
+ $('vUp').onclick=()=>modifyPitch(1);$('vDown').onclick=()=>modifyPitch(-1);$('vRestore').onclick=()=>modifyPitch(0);
+ $('vTrash').onclick=()=>{takes.splice(takes.indexOf(current),1);activate(takes.at(-1)||null)};
+ $('vPhrase').onchange=e=>{phr=Number(e.target.value);redraw()};
+ $('vReset').onclick=()=>{$('vOffset').value=0;$('vOffset').oninput();$('vOffset').onchange()};
+ $('vOffset').oninput=()=>{
+  quietPreview();const p=current.settings,n=Number($('vOffset').value);
+  if(phr)p.shifts[phr]=n;else p.offset=n;redraw()
  };
- listen.onclick=async()=>{
-  if(preview){stopListen();return}
-  await ctx.resume();if(!analysis)return;
-  const src=ctx.createBufferSource();
-  if(isMidi()){
-   const sr=ctx.sampleRate,b=ctx.createBuffer(1,Math.ceil((data.length/sampleRate+.25)*sr),sr),x=b.getChannelData(0),p=scoreInstruments[instrument.value];
-   for(const n of grid){
-    const start=Math.round(n.at*15/bpm*sr),length=Math.round(n.len*15/bpm*sr),omega=2*Math.PI*midi(n.pitch)/sr;
-    for(let j=0;j<length;j++){
-     const t=j/sr,env=Math.min(1,t/p.attack,(length-j)/(.03*sr))*(p.sustain+(1-p.sustain)*Math.exp(-3*t/p.decay));
-     for(let h=0;h<p.partials.length;h++)x[start+j]+=.24*env*p.partials[h]*Math.sin(omega*j*(h+1))
-    }
-   }src.buffer=b
-  }else src.buffer=buffer();
-  preview=src;src.connect(ctx.destination);src.onended=()=>{if(preview===src){preview=null;listen.textContent='试听'}};src.start();listen.textContent='停止'
+ $('vOffset').onchange=()=>redraw();
+ duration.onchange=redraw;
+ for(const [e,k] of [[fmt,'format'],[role,'role'],[scale,'key'],[amount,'tune'],[instrument,'instrument'],[$('vDensity'),'density'],[$('vBars'),'bars'],[$('vFit'),'stretch'],[$('vTrim'),'trim']]){
+  e.oninput=()=>{
+   if(!current)return;
+   const s=current.settings;
+   s[k]=e.type==='checkbox'?e.checked:['key','tune','bars'].includes(k)?Number(e.value):e.value;
+   if(k==='bars')$('vFit').checked=s.stretch=true;
+   if(k==='tune')quietPreview();edit()
+  }
+ }
+ $('vGuide').onchange=edit;
+ back.onclick=()=>{
+  backing=!backing;pressed(back,backing);back.setAttribute('aria-checked',String(backing));
+  $('vGuide').checked=backing;
+  if(!preview)monitor(backing&&before&&!current);else edit()
+ };
+ function getBuffer(x,sr){
+  const b=ctx.createBuffer(1,x.length,sr);b.copyToChannel(x,0);return b
+ }
+ let reviewRequest=0;
+ async function playReview(){
+  const ticket=++reviewRequest;
+  await context();if(!dialog.open||ticket!==reviewRequest||!current||phase!=='idle')return;
+  monitor(false);
+  const x=vocalPreview(current,plan,current.settings.format==='pcm'?vocalRender(current,plan.map):null,$('vGuide').checked);
+  const src=ctx.createBufferSource();src.buffer=getBuffer(x,current.sr);src.loop=true;src.connect(ctx.destination);
+  preview=src;listen.textContent='停止试听';const at=ctx.currentTime+.02;src.start(at);
+  function animate(){
+   if(preview!==src)return;
+   paint(Math.max(0,ctx.currentTime-at)%src.buffer.duration/src.buffer.duration);
+   renderId=requestAnimationFrame(animate)
+  }
+  animate()
+ }
+ listen.onclick=()=>{
+  if(preview){quietPreview();paint()}else playReview()
  };
  $('voiceExport').onclick=()=>{
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([vocalMidi(grid,bpm)],{type:'audio/midi'}));a.download='Loop-Room-'+bpm+'.mid';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+  const a=document.createElement('a'),t=current;
+  a.href=URL.createObjectURL(new Blob([vocalMidi(plan.grid,t.bpm,t.meter,t.settings.bars*METERS[t.meter].steps)],{type:'audio/midi'}));
+  a.download='Loop-Room-'+t.id+'-'+t.bpm+'.mid';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
  };
- $('voiceApply').onclick=()=>{
-  const sc=makeScore(),take={grid,bars:sc.bars,buffer:isMidi()?null:buffer(),instrument:instrument.value,seed:Math.floor(Math.random()*99999)+1};
+
+ function cancel(text){
+  token++;stopCapture();quietPreview();phase='idle';redraw();
+  monitor(backing&&before&&!current);
+  if(text)message(text)
+ }
+ function processAudio(t,job){
+  if(job!==token)return;
+  stopCapture();monitor(false);setPhase('analysis');message('提取音符…');info.textContent='';
+  const x=t.pcm,sr=t.sr;
+  if(x.length<sr*.18){cancel('录音太短，请再试一次');return}
+  let peak=.0001;t.peaks=new Float32Array(Math.ceil(x.length/sr*100)+1);
+  for(let i=0;i<x.length;i++)peak=Math.max(peak,Math.abs(x[i]));
+  const gain=Math.min(6,.8/peak);
+  for(let i=0;i<x.length;i++){
+   x[i]*=gain;const k=Math.floor(i*100/sr);t.peaks[k]=Math.max(t.peaks[k],Math.abs(x[i]))
+  }
+  const url=URL.createObjectURL(new Blob(['onmessage=e=>postMessage(('+vocalAnalysis.toString()+')(...e.data))'],{type:'text/javascript'}));
+  try{worker=new Worker(url)}catch{cancel('无法开启本地分析，请重试');return}finally{URL.revokeObjectURL(url)}
+  worker.onerror=()=>{if(job===token)cancel('无法读取旋律，请重录')};
+  worker.onmessage=e=>{
+   if(job!==token)return;
+   stopCapture();
+   t.analysis=e.data;t.phrases=vocalPhrases(t.analysis,60/t.bpm);t.id=++serial;
+   const bars=t.exact||Math.max(1,Math.ceil((x.length/sr-t.analysis.onset)/t.barSec-.002));
+   t.settings={bars,stretch:false,trim:true,offset:0,shifts:[],pitches:[],key:vocalKey(t.analysis.notes,t.prior),
+    role:role.value,format:fmt.value||'pcm',instrument:instrument.value||'piano',density:$('vDensity').value,tune:Number(amount.value)};
+   if(!t.guide.length)t.guide=[guideChord(T.bar+1)];
+   takes.push(t);if(takes.length>6)takes.shift();
+   phase='idle';activate(t)
+  };
+  worker.postMessage([x,sr])
+ }
+ function finish(s,early){
+  if(s!==session)return;
+  const samples=early?Math.min(s.written,Math.max(0,Math.round((ctx.currentTime-s.at)*s.sr))):s.pcm.length;
+  if(samples<s.sr*.2){cancel('录音太短，请再试一次');return}
+  const t={meter:s.meter,bpm:s.bpm,barSec:s.barSec,prior:s.prior,beats:s.beats,sr:s.sr,
+   guide:s.guide,pcm:early?s.pcm.slice(0,samples):s.pcm,exact:early?0:s.exact,origin:backing?s.origin:null};
+  processAudio(t,s.job)
+ }
+ function animateSession(s){
+  if(session!==s)return;
+  const now=ctx.currentTime;
+  if(!s.at){
+   clock.textContent=s.duration.toFixed(1)+' s';info.textContent='等待下一小节';message('跟随节拍');paint()
+  }else if(now<s.at){
+   const left=Math.ceil((s.at-now)/s.barSec*s.beats);
+   message('预备');info.textContent='倒数 1 小节';clock.textContent=s.duration.toFixed(1)+' s';paint(-1,Math.min(s.beats,left))
+  }else{
+   if(phase!=='record'){setPhase('record');message('录制中')}
+   const pos=Math.min(s.duration,now-s.at);
+   clock.textContent=(s.duration-pos).toFixed(1)+' s';
+   info.textContent='第 '+Math.min(Math.ceil(s.duration/s.barSec),1+Math.floor(pos/s.barSec))+' / '+Math.ceil(s.duration/s.barSec)+' 小节';
+   paint(pos/s.duration)
+  }
+  renderId=requestAnimationFrame(()=>animateSession(s))
+ }
+ async function startRecording(){
+  const job=++token;quietPreview();setPhase('arming');message('打开麦克风…');info.textContent='';paint();
+  try{
+   const ac=await context();if(job!==token)return;
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:backing,noiseSuppression:false,autoGainControl:false}});
+   if(job!==token){stream.getTracks().forEach(t=>t.stop());return}
+   mic=stream;
+   const s={job,sr:ac.sampleRate,guide:[],written:0,at:0,exact:bars(),...vocalClock()};
+   s.duration=seconds(s);session=s;
+   const disconnect=await microphoneTap(ac,stream,(frame,block)=>{
+    if(session!==s||!s.at)return;
+    const offset=frame-s.frame,first=Math.max(0,-offset),last=Math.min(block.length,s.pcm.length-offset);
+    if(last>first){
+     s.pcm.set(block.subarray(first,last),offset+first);
+     for(let j=first;j<last;j+=3){
+      const n=Math.floor((offset+j)*100/s.sr);s.peaks[n]=Math.max(s.peaks[n],Math.abs(block[j]))
+     }
+     s.written=Math.max(s.written,offset+last)
+    }
+    if(offset+block.length>=s.pcm.length)finish(s,false)
+   });
+   if(job!==token){disconnect();return}
+   detach=disconnect;
+   stream.getAudioTracks()[0].onended=()=>{if(session===s)cancel('麦克风已断开')};
+   monitor(backing);
+   if(!T.playing)await togglePlay();
+   if(job!==token)return;
+   if(!T.playing)throw Error('transport');
+   vocalDownbeat=(tm,bar)=>{
+    if(session!==s)return;
+    if(s.at){
+     if(s.meter!==(song.score?.meter||'4/4')||s.bpm!==Number($('bpmOut').value)){cancel('拍号或速度已变化，请重新录制');return}
+     if(bar>=s.origin&&s.guide.length<Math.ceil(s.duration/s.barSec))s.guide.push(guideChord(bar));
+     return
+    }
+    if(tm<Tone.immediate()-.02||song.pending)return;
+    Object.assign(s,vocalClock());
+    s.duration=seconds(s);s.origin=bar+1;
+    s.at=ac.currentTime+tm-Tone.immediate()+s.barSec;
+    s.frame=Math.round(s.at*s.sr);
+    s.pcm=new Float32Array(Math.round(s.duration*s.sr));s.peaks=new Float32Array(Math.ceil(s.duration*100)+1);
+    // Count in visually even with speakers muted. No cue is routed to the mic.
+    setPhase('count')
+   };
+   s.timeout=setTimeout(()=>{if(session===s)cancel('录音时钟中断，请重试')},(s.duration+4*s.barSec+12)*1000);
+   animateSession(s)
+  }catch(e){if(job===token)cancel(e.message==='transport'?'请启动播放后再试':'请允许使用麦克风，或导入音频')}
+ }
+ record.onclick=()=>{
+  if(phase==='record'&&session)finish(session,true);
+  else if(phase!=='idle')cancel();
+  else startRecording()
+ };
+ $('voiceImport').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('voiceFile').click()}};
+ $('voiceFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  if(file.size>24*1024*1024){message('请选择 24 MB 以内的音频片段');return}
+  const job=++token;quietPreview();setPhase('analysis');message('读取音频…');
+  try{
+   const ac=await context(),buf=await ac.decodeAudioData(await file.arrayBuffer());
+   if(job!==token)return;
+   const c=vocalClock(),sr=buf.sampleRate,pcm=buf.getChannelData(0).slice(0,Math.round(seconds(c)*sr));
+   processAudio({...c,pcm,sr,guide:Array.from({length:Math.ceil(pcm.length/sr/c.barSec)},(_,i)=>guideChord(T.bar+1+i)),exact:bars()},job)
+  }catch{if(job===token)cancel('音频格式无法读取，请换一个文件')}
+ };
+ function open(){
+  before=T.playing;entered=false;dialog.showModal();pro(false);
+  if(!takes.length){role.value='main';fmt.value='pcm';instrument.value='piano';amount.value='35'}
+  activate(current||takes.at(-1)||null);
+  monitor(backing&&before&&!current)
+ }
+ $('openVoice').onclick=open;$('roomVoice').onclick=open;
+ $('voiceClose').onclick=()=>dialog.close();
+ dialog.onclose=()=>{
+  token++;reviewRequest++;stopCapture();quietPreview();phase='idle';monitor(true);
+  ctx?.close().catch(()=>{});ctx=null;
+  if((before||entered)!==T.playing)togglePlay()
+ };
+ addEventListener('pagehide',()=>{if(dialog.open){token++;stopCapture();before=false;dialog.close()}});
+ dialog.addEventListener('keydown',e=>e.stopPropagation());
+ new ResizeObserver(()=>{if(dialog.open&&!preview&&phase==='idle')paint()}).observe(chart);
+ $('voiceApply').onclick=async()=>{
+  const t=current;if(!t)return;
+  await context();if(!dialog.open||t!==current||phase!=='idle')return;
+  const {sc,grid,map}=plan,p=t.settings;
+  const take={grid,bars:p.bars,meter:t.meter,bpm:t.bpm,buffer:p.format==='pcm'?getBuffer(vocalRender(t,map),t.sr):null,instrument:p.instrument,seed:Math.floor(Math.random()*99999)+1};
   if(main()){
    if(take.buffer)sc.vocal=take;
-   loadSong(sc,0,false,false,instrument.value,null,.9);
+   loadSong(sc,0,false,false,p.instrument,null,.9);
    for(const fi of [0,4,5])if(!layers.some(l=>l.fi===fi&&!l.leaving))addLayer(makeLoop(fi,1000+fi,0))
   }else{
-   const fi=Number(role.value);
-   if(roomMeter().steps!==16){
-    const size=roomMeter().steps;take.bars=Math.max(1,Math.ceil(Math.max(data.length/sampleRate*bpm/15,...grid.map(n=>n.at+n.len))/size));
-    const inv=t=>{let n=0;while(meterPosition(n,roomMeter())<t)n++;return n};
-    take.grid=grid.map(n=>({...n,at:inv(n.at),len:Math.max(1,inv(n.at+n.len)-inv(n.at))}))
-   }
-   addLayer(vocalLayer(take,fi));UI.harmony()
+   const l=vocalLayer(take,Number(role.value));
+   // Join at the same musical phase even after auditioning several bars.
+   if(t.origin!=null&&backing&&t.meter===(song.score?.meter||'4/4'))l.vocalOrigin=t.origin;
+   addLayer(l);UI.harmony()
   }
-  wasPlaying=true;dialog.close();toast(main()?'人声主旋律 · 下一小节进入':'已加入人声音轨')
+  entered=true;dialog.close();toast(main()?'下小节 · 人声主旋律':'下小节 · 人声音轨')
  }
 }
-
-
 
 // —— 开场编排 ——
 setupVocals();
