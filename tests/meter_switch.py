@@ -22,6 +22,9 @@ with sync_playwright() as pw:
     page.wait_for_selector('#intro',state='detached')
     page.locator('#cards .card').filter(has_text='琶音').click()
     page.wait_for_function("lab.layers.every(l=>l.live)")
+    # Browser assertions may run after another bar has elapsed. Measure the actual
+    # downbeat of the score change, even on a busy renderer or a short 2/4 bar.
+    first_step = 'lab.T.barStart-(lab.T.bar-lab.song.anchor)*lab.roomMeter().steps'
     snapshot = 'lab.layers.map(l=>[l.id,l.seed,l.vi,l.vol,l.oct,l.muted,l.solo])'
     page.click('#idn')
     page.locator('#im').click()
@@ -32,7 +35,7 @@ with sync_playwright() as pw:
         page.click('#openScore');page.click('#'+button)
         page.wait_for_function('m=>lab.song.score.meter===m',arg=meter)
         assert page.evaluate(snapshot)==original
-        assert page.evaluate('lab.layers.every(l=>l.start===lab.T.barStart && l.L===l.tags.bars*lab.roomMeter().steps)')
+        assert page.evaluate(f'lab.layers.every(l=>l.start===({first_step}) && l.L===l.tags.bars*lab.roomMeter().steps)')
         page.wait_for_function("n=>document.querySelectorAll('#beats i:not([style*=\"none\"])').length===n",arg=pulses)
         assert page.evaluate("""()=>lab.FAM.every((f,fi)=>lab.GEN[f.id].every((_,vi)=>{
           const l=lab.makeLoop(fi,917,vi);
@@ -53,7 +56,7 @@ with sync_playwright() as pw:
     assert page.evaluate('lab.song.score.meter')=='4/4'
     assert '小星星' in page.locator('#switchStatus').inner_text()
     page.click('#play');page.wait_for_function("lab.song.score.meter==='2/4'")
-    assert page.evaluate('lab.T.barStart')==boundary
+    assert page.evaluate(first_step)==boundary
     assert page.locator('#switchStatus').is_hidden()
     # MIDI has no filename-based meter heuristic. Read its 6/8 meta event.
     page.click('#openScore')
